@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUN Career Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* VOICE: a calm, official university service desk that still feels alive.
+   IDEA: the Career Services front counter: four doors, one letter desk.
+   PICTURE: the four choices themselves, large on a navy field, with a red pulse.
+   COLOUR and TYPE: AUN navy and white, red only for action and emphasis; Montserrat headings, EB Garamond text.
+   LAYOUT: sticky logo bar, navy hero with the doors, then each view as its own calm page. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#071331);--soft:light-dark(#f2f5fb,#0c1c44);--card:light-dark(#ffffff,#0f2150);
+--ink:light-dark(#0b1530,#eef2fb);--muted:light-dark(#4a587a,#b7c3df);--line:light-dark(#dde3ef,#1f3570);
+--navy:#0a2463;--navy2:#061a49;--red:#e01e37;--red2:#b5122a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 'EB Garamond',Georgia,serif;overflow-x:clip}
+h1,h2,h3,.m{font-family:Montserrat,Arial,sans-serif}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 10px;font-weight:800}
+h3{font-size:18px;margin:0;font-weight:700}
+a{color:inherit}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1480px;margin:0 auto;padding:0 clamp(16px,4vw,72px)}
+header{position:sticky;top:0;z-index:5;background:light-dark(#fff,#071331);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;height:76px}
+.bar img{height:54px;width:auto}
+nav{display:flex;gap:4px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+nav a{white-space:nowrap;font:600 14px Montserrat,Arial,sans-serif;text-decoration:none;padding:10px 12px;border-radius:999px;color:var(--ink)}
+nav a.on,nav .dd.on{background:var(--navy);color:#fff}
+nav .dd{white-space:nowrap;font:600 14px Montserrat,Arial,sans-serif;padding:10px 12px;border-radius:999px;color:var(--ink);background:none;border:0;cursor:pointer;flex:none}
+nav .dd span{font-size:11px;margin-left:2px;display:inline-block;transition:transform .2s}nav .dd[aria-expanded=true] span{transform:rotate(180deg)}
+nav .dd:hover,nav a:hover{background:var(--soft)}nav a.on:hover,nav .dd.on:hover{background:var(--navy)}
+.menu{position:fixed;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(6,26,73,.22);padding:8px;width:min(340px,calc(100vw - 24px));display:grid;gap:2px}
+.menu[hidden]{display:none}
+.menu a{display:grid;gap:2px;padding:12px 14px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.menu a:hover,.menu a:focus-visible{background:var(--soft)}
+.menu b{font:700 15px Montserrat,Arial,sans-serif;color:var(--ink)}.menu span{font-size:15px;color:var(--muted)}
+.menu a.on{background:var(--soft)}.menu a.on b{color:var(--red)}
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#173a8f 0%,transparent 60%),var(--navy);color:#fff;padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,80px)}
+.hero p.lead{font-size:21px;max-width:640px;color:#d7e0f5;margin:0 0 30px}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.door{display:flex;gap:18px;align-items:flex-start;background:#fff;color:#0b1530;text-decoration:none;border-radius:20px;padding:24px;box-shadow:0 18px 40px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.door:hover{transform:translateY(-3px);box-shadow:0 24px 50px rgba(0,0,0,.3)}
+.door::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.door:hover::after{transform:scaleX(1)}
+.ic{flex:none;width:54px;height:54px;border-radius:16px;background:#fdecef;display:grid;place-items:center}
+.ic svg{width:28px;height:28px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.door h3{font-size:20px;margin-bottom:4px;color:#0a2463}
+.door p{margin:0;color:#4a587a;font-size:17px}
+.door .go{margin-left:auto;align-self:center;font:700 22px Montserrat;color:var(--red)}
+.letterdoor{grid-column:1/-1;background:var(--red);color:#fff}
+.letterdoor h3,.letterdoor p,.letterdoor .go{color:#fff}.letterdoor .ic{background:rgba(255,255,255,.18)}.letterdoor .ic svg{stroke:#fff}.letterdoor::after{background:#fff}
+#v-home{padding-top:0!important;padding-bottom:0!important}
+.about{padding:clamp(32px,5vw,64px) 0 clamp(40px,5vw,72px)}
+.aboutgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.about .intro{font-size:21px;color:var(--muted);margin:0}
+.facts{display:flex;gap:32px;margin-top:26px;flex-wrap:wrap}
+.facts b{display:block;font:800 40px Montserrat,Arial,sans-serif;color:var(--red);line-height:1}
+.facts span{font:600 13px Montserrat,Arial,sans-serif;color:var(--muted)}
+.photo{position:relative;margin:0}
+.photo::before{content:"";position:absolute;inset:18px -14px -14px 18px;background:var(--red);border-radius:24px}
+.photo img{position:relative;width:100%;display:block;aspect-ratio:4/3;object-fit:cover;border-radius:24px}
+.photo figcaption{position:absolute;left:16px;bottom:16px;background:#fff;color:#0a2463;font:700 13px Montserrat,Arial,sans-serif;padding:7px 12px;border-radius:999px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:18px;display:block}
+.strip img:nth-child(even){margin-top:22px}
+section.view{display:none;padding:clamp(28px,4vw,56px) 0 72px}section.view.on{display:block}
+.pagehead{background:var(--soft);border-bottom:1px solid var(--line);padding:30px 0 26px}
+.pagehead p{margin:0;color:var(--muted);max-width:720px}
+.crumb{font:600 13px Montserrat;color:var(--red);text-decoration:none;display:inline-block;margin-bottom:10px}
+.tabs{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
+.tab{border:2px solid var(--navy);background:transparent;color:var(--ink);padding:9px 16px;border-radius:999px;font:600 14px Montserrat;cursor:pointer;min-height:44px}
+.tab.on{background:var(--navy);color:#fff}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:22px 0 10px}
+.tools input,.tools select{min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);color:var(--ink);font-size:16px}
+.tools input{flex:1 1 260px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 13px Montserrat;cursor:pointer;min-height:40px}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.count{font:600 14px Montserrat;color:var(--muted);margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.org{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.org summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;gap:12px;align-items:center}
+.org summary::-webkit-details-marker{display:none}
+.org summary .t{flex:1}
+.org summary small{display:block;color:var(--muted);font-size:16px}
+.pill{display:inline-block;font:700 11px Montserrat;padding:4px 9px;border-radius:999px;border:1.5px solid var(--red);color:var(--red);white-space:nowrap}
+.org .plus{font:700 20px Montserrat;color:var(--red);transition:transform .2s}
+.org[open] .plus{transform:rotate(45deg)}
+.org .x{padding:0 20px 18px;border-top:1px dashed var(--line);display:grid;gap:6px;padding-top:14px}
+.row{display:flex;gap:10px}.row b{font:600 13px Montserrat;width:72px;flex:none;color:var(--muted);padding-top:3px}
+.row a{color:var(--navy);word-break:break-all}
+:root[data-theme=dark] .row a{color:#9fb6ff}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;border-radius:12px;padding:10px 16px;font:700 14px Montserrat;cursor:pointer;border:2px solid var(--navy);background:transparent;color:var(--ink);text-decoration:none}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.navy{background:var(--navy);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.group{margin-top:28px}
+.group h2{font-size:22px;display:flex;align-items:center;gap:10px}
+.group h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--red)}
+.unit{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px}
+.unit .t{flex:1 1 220px}
+.st{font:700 12px Montserrat;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.st.open{background:var(--navy);color:#fff}.st.closed{background:var(--soft);color:var(--muted)}.st.ask{border:1.5px solid var(--line);color:var(--muted)}
+.how{flex-basis:100%;display:none;color:var(--muted);font-size:17px}.unit.show .how{display:block}
+.staff{margin-top:26px;padding:16px;border:2px dashed var(--red);border-radius:14px;display:none}
+.note{background:var(--soft);border-left:4px solid var(--red);padding:14px 18px;border-radius:0 12px 12px 0;color:var(--muted);margin:18px 0}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px}
+.job small{color:var(--muted);font-size:16px}
+.empty{text-align:center;padding:40px 20px;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+.letter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:start}
+form.f{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.f label{display:grid;gap:6px;font:600 13px Montserrat;color:var(--muted)}
+.f input,.f select{min-height:46px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);font:17px 'EB Garamond',Georgia,serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}
+.f legend{font:800 15px Montserrat;color:var(--red);margin-bottom:8px}
+.err{color:var(--red);font:600 14px Montserrat;min-height:18px}
+.paper{background:#fff;color:#111;border-radius:6px;box-shadow:0 20px 50px rgba(10,36,99,.2);padding:26px 30px 0;font:15px/1.5 'Times New Roman',Times,serif;position:sticky;top:92px;overflow:hidden}
+.paper img.lh{width:100%;display:block}
+.paper .date{text-align:right;margin:16px 0 10px}
+.paper .subj{text-align:center;font-weight:700;margin:12px 0}
+.paper p{margin:0 0 9px;text-align:justify}
+.paper .sig{height:52px;display:block;margin:4px 0 2px}
+.paper .ref{font-size:12px;color:#555;margin-top:6px}
+.paper .band{height:22px;background:#ff0000;margin:22px -30px 0}
+.hl{background:#fff3c4}
+/* laptop and desktop: fill the screen */
+@media(min-width:1100px){
+ body{font-size:19px}
+ nav a,nav .dd{font-size:15px;padding:10px 15px}
+ .bar{height:84px}.bar img{height:60px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .doors{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .facts{flex-wrap:nowrap;gap:48px}
+ .aboutgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .pagehead p{max-width:960px}
+ .about .intro{font-size:22px}
+ .hero p.lead{font-size:22px}
+ .job{padding:18px 22px}
+ .wiz{max-width:880px}
+}
+@media(min-width:1600px){body{font-size:20px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* volunteering */
+.events{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.ev h3{font-size:20px;color:var(--ink)}
+.ev p{margin:0;color:var(--muted);font-size:17px}
+.ev .btn{margin-top:auto;align-self:flex-start}
+.wiz{max-width:760px;margin:26px auto 0}
+.wiz .f{gap:16px}
+.prog{height:6px;background:var(--soft);border-radius:99px;overflow:hidden;margin:0 0 18px}.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.welcome{background:var(--navy);color:#fff;border-radius:16px;padding:20px 22px}.welcome p{margin:0 0 8px;color:#dfe6f7}.welcome b{color:#fff}
+.opts{display:grid;gap:8px}.opts label{display:flex;gap:10px;align-items:center;font:17px 'EB Garamond',Georgia,serif;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:46px}
+.opts input{min-height:0;width:18px;height:18px;accent-color:var(--red)}
+.opts.row{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+.f textarea{min-height:110px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);font:17px 'EB Garamond',Georgia,serif;resize:vertical}
+.q{display:grid;gap:8px}.q>span{font:600 14px Montserrat;color:var(--ink)}.q small{color:var(--muted);font-size:15px}
+.f .tick,.tick{display:flex;gap:10px;align-items:flex-start;font:17px 'EB Garamond',Georgia,serif;color:var(--ink)}.f .tick input,.tick input{width:20px;height:20px;min-height:0;margin-top:3px;flex:none;accent-color:var(--red)}
+nav a,nav .dd{flex:none}
+.f .opts label{display:flex;font:17px 'EB Garamond',Georgia,serif;color:var(--ink)}.f .opts input{min-height:0;flex:none}
+.follow{display:inline-flex;font:700 14px Montserrat;color:var(--red)}
+.done{text-align:center;padding:40px 20px}
+.newo{border:2px dashed var(--red);border-radius:14px;padding:16px;display:grid;gap:12px}
+.tag{display:inline-block;font:700 11px Montserrat;padding:3px 8px;border-radius:999px;background:#fff3c4;color:#6b4e00;margin-left:6px;vertical-align:middle}
+.tag.ok{background:#e3f4e8;color:#1d6b3a}
+/* staff */
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:600 13px Montserrat;color:var(--muted)}.stat b{display:block;font-size:22px;color:var(--ink)}
+.app{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden}
+.app summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.app summary::-webkit-details-marker{display:none}
+.app summary .t{flex:1 1 220px}.app summary small{display:block;color:var(--muted);font-size:15px}
+.app .body{border-top:1px dashed var(--line);padding:14px 18px;display:grid;gap:14px}
+.ans{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:4px 14px;font-size:16px}.ans b{font:600 12px Montserrat;color:var(--muted);padding-top:3px}
+.ans span{white-space:pre-wrap;word-break:break-word}
+.dec{background:var(--soft);border-radius:12px;padding:14px;display:grid;gap:10px}
+.st.acc{background:#1d6b3a;color:#fff}.st.dcl{background:var(--red);color:#fff}.st.pend{border:1.5px solid var(--line);color:var(--muted)}
+.evset{display:flex;gap:12px;flex-wrap:wrap;align-items:end;background:var(--soft);border-radius:12px;padding:14px;margin:14px 0}
+.evset label{display:grid;gap:4px;font:600 12px Montserrat;color:var(--muted)}
+.evset input,.evset select{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink)}
+@media(max-width:860px){.events{grid-template-columns:1fr}.ans{grid-template-columns:1fr}}
+.addorg{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#fdecef;border:1.5px solid var(--red);border-radius:14px;padding:14px 18px;margin:4px 0 14px}
+.addorg>div{flex:1 1 280px;color:#4a1520}.addorg b{display:block;color:var(--red2);font-size:15px}.addorg span{font-size:16px}
+:root[data-theme=dark] .addorg{background:#2a0f1a}:root[data-theme=dark] .addorg>div{color:#f6d5db}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .addorg{background:#2a0f1a}:root:not([data-theme=light]) .addorg>div{color:#f6d5db}}
+.f .newtick{border:1.5px dashed var(--red);border-radius:12px;padding:12px 14px;background:var(--soft)}
+/* resume builder */
+.rb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start;margin-top:26px}
+.rsec{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rsec>summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;align-items:center;gap:10px;font:800 15px Montserrat;color:var(--ink)}
+.rsec>summary::-webkit-details-marker{display:none}.rsec>summary .n{margin-left:auto;font:600 12px Montserrat;color:var(--muted)}
+.rsec>summary::after{content:"+";font:700 20px Montserrat;color:var(--red);transition:transform .2s}.rsec[open]>summary::after{transform:rotate(45deg)}
+.rsec .in{padding:0 20px 20px;display:grid;gap:12px}
+.rsec .tip{margin:0;color:var(--muted);font-size:15px}
+.rent{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;background:var(--bg)}
+.rent .hd{display:flex;align-items:center;gap:8px;font:700 12px Montserrat;color:var(--muted)}.rent .hd button{margin-left:auto;min-height:34px;padding:6px 10px;font-size:12px}
+.rb .f{padding:0;border:0;background:none;gap:12px}
+.rb .f textarea{min-height:90px}
+.cv{background:#fff;color:#111;border-radius:6px;box-shadow:0 20px 50px rgba(10,36,99,.2);padding:34px 36px;font:14px/1.4 'Times New Roman',Times,serif;position:sticky;top:92px;max-height:calc(100vh - 110px);overflow:auto}
+.cv h1{font:700 24px/1.1 'Times New Roman',Times,serif;text-align:center;margin:0 0 6px;text-transform:uppercase;color:#111}
+.cv .ct{text-align:center;color:#222;font-size:13.5px}
+.cv h2{font:700 14.5px 'Times New Roman',Times,serif;text-transform:uppercase;margin:14px 0 6px;padding-bottom:3px;border-bottom:.5px solid #a6a6a6;color:#111}
+.cv .e{margin-bottom:6px}.cv .r{display:flex;gap:12px;justify-content:space-between}.cv .r b:last-child{white-space:nowrap}
+.cv i{display:block}.cv ul{margin:2px 0 0;padding-left:18px}.cv li{margin:0}
+.cv p{margin:0;text-align:justify}
+.cv .ph{color:#999}
+@media(max-width:860px){.rb{grid-template-columns:1fr}.cv{position:static;max-height:none;padding:22px 18px}}
+footer{background:var(--navy2);color:#c9d4ee;padding:28px 0;font-size:16px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:860px){.aboutgrid{grid-template-columns:1fr}.letter{grid-template-columns:1fr}.paper{position:static}}
+@media(max-width:640px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.doors,.grid{grid-template-columns:1fr}.bar img{height:40px}nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.bar{height:auto;flex-wrap:wrap;padding:10px 0}.bar>img:last-of-type{margin-left:auto}.two{grid-template-columns:1fr}.job{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<img src="aun.png" alt="American University of Nigeria">
+<nav id="nav" aria-label="Main">
+<a href="#home" data-g="home">Home</a>
+<button type="button" class="dd" data-g="intern" data-menu="m-intern" aria-expanded="false" aria-controls="m-intern">Internships <span aria-hidden="true">▾</span></button>
+<a href="#jobs" data-g="jobs">Jobs</a>
+<a href="#resume" data-g="resume">Build your resume</a>
+<button type="button" class="dd" data-g="vol" data-menu="m-vol" aria-expanded="false" aria-controls="m-vol">Become a volunteer <span aria-hidden="true">▾</span></button>
+<a href="#staff-volunteers" data-g="staff" id="stafflink" hidden>Staff</a>
+<button type="button" class="dd" id="authbtn" hidden>Sign in</button>
+</nav>
+<img src="career.png" alt="AUN Career Center">
+</div>
+<div class="menu" id="m-intern" role="menu" hidden>
+<a role="menuitem" href="#pathway"><b>On-campus internship</b><span>Voluntary Internship Pathway, in AUN departments</span></a>
+<a role="menuitem" href="#voluntary"><b>Voluntary internship</b><span>Voluntary SIWES, no academic credit</span></a>
+<a role="menuitem" href="#mandatory"><b>Mandatory internship</b><span>Compulsory SIWES, for academic credit</span></a>
+</div>
+<div class="menu" id="m-vol" role="menu" hidden>
+<a role="menuitem" href="#volunteer/orientation"><b>Orientation volunteer</b><span>Welcome and guide new students</span></a>
+<a role="menuitem" href="#volunteer/commencement"><b>Commencement volunteer</b><span>Help run graduation day</span></a>
+<a role="menuitem" href="#volunteer/founders-day"><b>Founders' Day volunteer</b><span>Support AUN's founding celebration</span></a>
+</div>
+</header>
+
+<main>
+<section class="view" id="v-home">
+<div class="about"><div class="wrap aboutgrid">
+<div><h1>AUN Career Services</h1>
+<p class="intro">We help every AUN student move from campus to career. We connect you with internships on campus and across Nigeria, keep a catalog of employers who work with AUN, share fresh job openings, and issue your official internship letter, so you can focus on learning, growing and getting placed.</p>
+<div class="facts"><div><b id="orgcount">41</b><span>organisations in our catalog</span></div><div><b>6</b><span>cities across Nigeria</span></div><div><b>14</b><span>on-campus units</span></div></div></div>
+<figure class="photo"><img src="team.jpg" alt="AUN student volunteers in red AUN shirts"><figcaption>AUN student volunteers</figcaption></figure>
+</div></div>
+<div class="hero"><div class="wrap">
+<h2 style="color:#fff">Your next step starts here.</h2>
+<p class="lead">Choose where you want to go. Everything you need is one tap away.</p>
+<div class="doors">
+<a class="door" href="#pathway"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span><span><h3>On-campus Internship</h3><p>On-campus placements in AUN departments, overseen by Career Services.</p></span><span class="go">→</span></a>
+<a class="door" href="#voluntary"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l9 4-9 4-9-4 9-4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></span><span><h3>Voluntary Internship</h3><p>Voluntary SIWES: gain experience without credit at an organisation in our catalog.</p></span><span class="go">→</span></a>
+<a class="door" href="#mandatory"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H4zM8 20h8M12 16v4M8 9l2.5 2.5L16 7"/></svg></span><span><h3>Mandatory Internship</h3><p>Compulsory SIWES, the for-credit internship. Choose from organisations in our catalog.</p></span><span class="go">→</span></a>
+<a class="door" href="#jobs"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 8h18v12H3zM8 8V5h8v3M3 13h18"/></svg></span><span><h3>Need a Job</h3><p>Fresh openings for graduates and students, posted every Monday and Friday.</p></span><span class="go">→</span></a>
+<a class="door" href="#resume"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7M9 8h3"/></svg></span><span><h3>Build your resume</h3><p>Fill in your details and download a polished resume in the AUN Career Services format.</p></span><span class="go">→</span></a>
+<a class="door" href="#volunteer"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></span><span><h3>Volunteer at AUN events</h3><p>Join the team for Orientation, Commencement or Founders' Day. Apply online and we'll email you our decision.</p></span><span class="go">→</span></a>
+<a class="door letterdoor" href="#letter"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 4l8 7 8-7M8 15h8"/></svg></span><span><h3>Get your internship letter</h3><p>Fill in your details and download your signed AUN internship letter in minutes, no office visit needed.</p></span><span class="go">→</span></a>
+</div>
+</div></div>
+</section>
+
+<section class="view" id="v-pathway">
+<div class="pagehead" style="margin-top:calc(-1 * clamp(28px,4vw,56px))"><div class="wrap">
+<a class="crumb" href="#home">← Career Services</a>
+<h2>On-campus Internship <span style="display:block;font-size:.5em;font-weight:600;color:var(--muted);margin-top:6px">Voluntary Internship Pathway</span></h2>
+<p>Intern right here at AUN. Each placement is overseen by Career Services. See which units have openings, then apply through Career Services.</p>
+<div class="strip"><img src="vol-green.jpg" alt="AUN student volunteer in a green shirt"><img src="vol-red2.jpg" alt="AUN student volunteer in a red shirt"><img src="vol-blue.jpg" alt="AUN student volunteer in a blue shirt"><img src="vol-red1.jpg" alt="AUN student volunteer in a red shirt"></div>
+</div></div>
+<div class="wrap" id="units"></div>
+<div class="wrap"><div class="staff" id="staffbox"><b class="m">Career Services staff</b><p style="margin:6px 0 0">You can open or close vacancies with the switch on each unit. Changes show for every student straight away.</p></div></div>
+</section>
+
+<section class="view" id="v-catalog">
+<div class="pagehead" style="margin-top:calc(-1 * clamp(28px,4vw,56px))"><div class="wrap">
+<a class="crumb" href="#home">← Career Services</a>
+<h2>Employer catalog</h2>
+<p id="modeinfo"></p>
+<div class="tabs"><button class="tab" data-mode="voluntary">Voluntary internship · voluntary SIWES</button><button class="tab" data-mode="mandatory">Mandatory internship · compulsory SIWES</button></div>
+</div></div>
+<div class="wrap">
+<div class="tools"><input id="q" type="search" placeholder="Search by name, city or sector" aria-label="Search organisations"><select id="city" aria-label="City"></select></div>
+<div class="chips" id="chips"></div>
+<div class="addorg"><div><b class="m">Can't find your organisation?</b><span>Add it yourself. Fill in its details once, get your internship letter, and it joins the catalog for every AUN student.</span></div><button class="btn red" type="button" data-neworg>+ Add a new organisation</button></div>
+<div class="count" id="count"></div>
+<div class="grid" id="orgs"></div>
+</div>
+</section>
+
+<section class="view" id="v-jobs">
+<div class="pagehead" style="margin-top:calc(-1 * clamp(28px,4vw,56px))"><div class="wrap">
+<a class="crumb" href="#home">← Career Services</a>
+<h2>Job opportunities</h2>
+<p>Selected openings for AUN graduates and students, refreshed every Monday and Friday. Each job links to its original listing.</p>
+</div></div>
+<div class="wrap">
+<div class="chips" id="jchips"></div>
+<div id="jobs"></div>
+<div class="note"><b class="m" style="color:var(--red)">Stay safe.</b> Genuine employers never ask you to pay for an application, test or interview. If in doubt, ask Career Services before you apply.</div>
+<a class="btn navy" href="https://www.hotnigerianjobs.com/newsletter/2026/nov/24/edition.html">Browse more openings (via HotNigerianJobs) →</a>
+</div>
+</section>
+
+<section class="view" id="v-letter">
+<div class="pagehead" style="margin-top:calc(-1 * clamp(28px,4vw,56px))"><div class="wrap">
+<a class="crumb" href="#home">← Career Services</a>
+<h2>Internship placement letter</h2>
+<p>Fill in your details and who the letter is for. Your letter updates as you type, then download it signed and ready to submit.</p>
+</div></div>
+<div class="wrap letter" style="margin-top:26px">
+<form class="f" id="lf" novalidate>
+<fieldset><legend>About you</legend>
+<label>Full name<input id="fname" autocomplete="name" placeholder="e.g. Jidechi Nwachukwu"></label>
+<div class="two"><label>Student ID<input id="sid" placeholder="A00025851"></label>
+<label>Pronoun<select id="pron"><option value="he">He / him</option><option value="she">She / her</option></select></label></div>
+<label>AUN email<input id="lemail" type="email" autocomplete="email" placeholder="name@aun.edu.ng"></label>
+<label>Major<input id="major" placeholder="e.g. Electrical and Electronics Engineering"></label>
+<label>School<input id="school" list="schools" placeholder="e.g. School of Engineering"></label>
+<datalist id="schools"><option>School of Arts and Sciences</option><option>School of Business and Entrepreneurship</option><option>School of Engineering</option><option>School of Information Technology and Computing</option><option>School of Law</option></datalist>
+</fieldset>
+<fieldset><legend>Who the letter is for</legend>
+<div class="two"><label>Address the letter to<select id="rtitle"><option>The Manager</option><option>The HR Manager</option><option>The Director</option><option>The Managing Director</option><option>The Chief Executive Officer</option><option>The Head of Department</option><option value="other">Other…</option></select></label>
+<label id="rotherl" hidden>Custom title<input id="rother" placeholder="e.g. The Chief Medical Director"></label></div>
+<label>Contact person's name (optional)<input id="rname" placeholder="e.g. Mrs. Amina Bello"></label>
+<label>Department (optional)<input id="rdept" placeholder="e.g. Human Resources Department"></label>
+<label>Organisation<input id="org" list="orglist" placeholder="Pick from our catalog, or type a new organisation"></label>
+<datalist id="orglist"></datalist>
+<label class="tick newtick"><input type="checkbox" id="isnew"> <span><b class="m" style="font-size:14px">My organisation is not in the catalog</b><br>Tick this to add a new organisation. It will be added to the catalog when you download your letter.</span></label>
+<label>Organisation address<input id="oaddr" placeholder="e.g. 44/48 Channels TV Avenue, Isheri-North, Lagos"></label>
+<div class="newo" id="newo" hidden>
+<p style="margin:0;color:var(--muted);font-size:16px"><b class="m" style="color:var(--red)">New organisation.</b> Give us its details. We'll add it to the AUN employer catalog so other students can apply there too.</p>
+<div class="two"><label>City<input id="ncity" placeholder="e.g. Abuja"></label>
+<label>Sector<select id="nsector"></select></label></div>
+<div class="two"><label>Organisation phone<input id="nphone" type="tel" placeholder="e.g. 0803 123 4567"></label>
+<label>Organisation email<input id="nemail" type="email" placeholder="e.g. hr@company.com"></label></div>
+<label>Contact person's email or phone (optional)<input id="ncontact" placeholder="Their direct email or phone, if you have it"></label>
+</div>
+</fieldset>
+<fieldset><legend>Placement period</legend>
+<label>Type of internship<select id="itype"><option value="">Choose one</option><option value="Mandatory">Mandatory internship (compulsory SIWES, for credit)</option><option value="Voluntary">Voluntary internship (voluntary SIWES, no credit)</option><option value="On-campus">On-campus internship (Voluntary Internship Pathway)</option></select></label>
+<div class="two"><label>Start month<input id="start" type="month"></label><label>End month<input id="end" type="month"></label></div>
+</fieldset>
+<div class="err" id="lerr" role="alert"></div>
+<div class="acts"><button class="btn red" type="submit" id="dl">Generate &amp; download PDF</button><button class="btn" type="button" id="cp">Copy letter text</button></div>
+<p style="margin:0;color:var(--muted);font-size:16px" id="lnote">Each letter gets a unique reference number that Career Services can verify.</p>
+</form>
+<div class="paper" id="paper" aria-label="Letter preview"></div>
+</div>
+</section>
+
+<section class="view" id="v-resume">
+<div class="pagehead" style="margin-top:calc(-1 * clamp(28px,4vw,56px))"><div class="wrap">
+<a class="crumb" href="#home">← Career Services</a>
+<h2>Build your resume</h2>
+<p>Fill in each section and watch your resume take shape in the AUN Career Services format. Leave out any section that doesn't apply; it won't appear. Your work is saved in this browser as you type.</p>
+</div></div>
+<div class="wrap rb">
+<div>
+<div class="acts" style="margin:0 0 14px"><button class="btn red" type="button" id="rdl">Download PDF</button><button class="btn navy" type="button" id="rdw">Download Word</button><button class="btn" type="button" id="rex">Fill with an example</button><button class="btn" type="button" id="rclr">Start over</button></div>
+<div class="err" id="rerr" role="alert"></div>
+<form class="f" id="rf" novalidate></form>
+</div>
+<div class="cv" id="cv" aria-label="Resume preview"></div>
+</div>
+</section>
+
+<section class="view" id="v-volunteer">
+<div class="pagehead" style="margin-top:calc(-1 * clamp(28px,4vw,56px))"><div class="wrap">
+<a class="crumb" href="#home">← Career Services</a>
+<h2 id="vtitle">Volunteer at AUN events</h2>
+<p id="vlead">Help us welcome new students, celebrate our graduates and honour our founding. This is separate from internships: pick an event, apply, and Career Services will email you its decision.</p>
+</div></div>
+<div class="wrap" id="vbody"></div>
+</section>
+
+<section class="view" id="v-staffvol">
+<div class="pagehead" style="margin-top:calc(-1 * clamp(28px,4vw,56px))"><div class="wrap">
+<a class="crumb" href="#home">← Career Services</a>
+<div class="tabs" style="margin:0 0 14px"><a class="tab on" href="#staff-volunteers" style="text-decoration:none">Volunteer applications</a><a class="tab" href="#staff-placements" style="text-decoration:none">Internship placements</a></div>
+<h2>Volunteer applications <span class="pill" style="vertical-align:middle">Staff only</span></h2>
+<p>Review applicants, mark each one Selected or Not selected, then send every applicant their decision email.</p>
+<div class="tabs" id="stabs"></div>
+</div></div>
+<div class="wrap" id="sbody"></div>
+</section>
+
+<section class="view" id="v-staffplace">
+<div class="pagehead" style="margin-top:calc(-1 * clamp(28px,4vw,56px))"><div class="wrap">
+<a class="crumb" href="#home">← Career Services</a>
+<div class="tabs" style="margin:0 0 14px"><a class="tab" href="#staff-volunteers" style="text-decoration:none">Volunteer applications</a><a class="tab on" href="#staff-placements" style="text-decoration:none">Internship placements</a></div>
+<h2>Internship placements <span class="pill" style="vertical-align:middle">Staff only</span></h2>
+<p>Every internship letter a student downloads is recorded here: who they are, where they are going, and when. Filter it, then download it as an Excel sheet.</p>
+</div></div>
+<div class="wrap" id="pbody"></div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>AUN Career Services · Lamido Zubairu Way, Yola By-Pass, Yola, Adamawa State</span><span>babalola.olajubu@aun.edu.ng · careers@aun.edu.ng · stephanie.hasso@aun.edu.ng</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="firebase-config.js"></script>
+<script src="backend.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ORGS=[],db=null,userCap=null,canEdit=false,vac={},jobs=[],jtype='All',sector='All',mode='voluntary';
+const UNITS=[
+ {g:'Student Affairs',u:['Dean of Students Office','Career Services','Student Activities','Community Service','Judiciary','Academic Advising','Sports and Athletics']},
+ {g:'Departments',u:['Communications','Finance','Human Resources','IT Department','Library','Writing Center']},
+ {g:"Provost's Office",u:['Research Assistant positions']}];
+const staffOn=()=>canEdit&&location.hash==='#staff';
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+
+/* ---------- routing ---------- */
+const VIEWS={home:'home',pathway:'pathway',staff:'pathway',voluntary:'catalog',mandatory:'catalog',jobs:'jobs',letter:'letter',resume:'resume',volunteer:'volunteer','staff-volunteers':'staffvol','staff-placements':'staffplace'};
+function route(){
+  const full=(location.hash||'#home').slice(1),h=full.split('/')[0],sub=full.split('/')[1]||''; const v=VIEWS[h]||'home';
+  $$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  const grp={home:'home',pathway:'intern',catalog:'intern',letter:'intern',jobs:'jobs',resume:'resume',volunteer:'vol',staffvol:'staff',staffplace:'staff'}[v];
+  $$('#nav [data-g]').forEach(a=>a.classList.toggle('on',a.dataset.g===grp));
+  $$('.menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+full||(h==='staff'&&a.getAttribute('href')==='#pathway')));
+  closeMenus();
+  if(v==='catalog'){mode=h;renderCatalog()}
+  if(v==='pathway')renderUnits();
+  if(v==='volunteer')openVolunteer(sub);
+  if(v==='resume')rbInit();
+  if(v==='staffvol'){if(sub)sEvent=sub;renderStaff()}
+  if(v==='staffplace')renderPlace();
+  window.scrollTo(0,0);
+}
+function closeMenus(){$$('.menu').forEach(m=>m.hidden=true);$$('#nav .dd').forEach(b=>b.setAttribute('aria-expanded','false'))}
+function openMenu(btn){const m=$('#'+btn.dataset.menu),was=!m.hidden;closeMenus();if(was)return;
+  const r=btn.getBoundingClientRect(),w=Math.min(340,innerWidth-24);m.style.top=(r.bottom+8)+'px';m.style.left=Math.max(12,Math.min(r.left,innerWidth-w-12))+'px';
+  m.hidden=false;btn.setAttribute('aria-expanded','true')}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('.dd');if(b){e.stopPropagation();openMenu(b)}});
+document.addEventListener('click',e=>{if(!e.target.closest('.menu,.dd'))closeMenus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const open=$('#nav .dd[aria-expanded=true]');closeMenus();if(open)open.focus()}
+  if((e.key==='ArrowDown'||e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#nav .dd')){e.preventDefault();if(e.target.getAttribute('aria-expanded')!=='true')openMenu(e.target);const f=$('#'+e.target.dataset.menu+' a');if(f)f.focus()}
+  const m=e.target.closest&&e.target.closest('.menu');if(m&&(e.key==='ArrowDown'||e.key==='ArrowUp')){e.preventDefault();const L=[...m.querySelectorAll('a')],i=L.indexOf(e.target);L[(i+(e.key==='ArrowDown'?1:-1)+L.length)%L.length].focus()}});
+addEventListener('resize',closeMenus);addEventListener('scroll',()=>{if($('.menu:not([hidden])'))closeMenus()},{passive:true});
+addEventListener('hashchange',route);
+
+/* ---------- pathway ---------- */
+function renderUnits(){
+  $('#staffbox').style.display=staffOn()?'block':'none';
+  $('#units').innerHTML=UNITS.map(g=>`<div class="group"><h2>${esc(g.g)}</h2>${g.u.map(u=>{
+    const id=slug(u),v=vac[id];const st=v===true?'<span class="st open">Open</span>':v===false?'<span class="st closed">No vacancy now</span>':'<span class="st ask">Ask Career Services</span>';
+    const sw=staffOn()?`<select data-unit="${id}" aria-label="Vacancy for ${esc(u)}" style="min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)"><option value="">Not set</option><option value="1"${v===true?' selected':''}>Open</option><option value="0"${v===false?' selected':''}>No vacancy</option></select>`:'';
+    return `<div class="unit" data-id="${id}"><div class="t"><h3>${esc(u)}</h3></div>${st}${sw}<button class="btn" data-how="${id}">How to apply</button><div class="how">Email Career Services at <b>babalola.olajubu@aun.edu.ng</b>, <b>careers@aun.edu.ng</b> or <b>stephanie.hasso@aun.edu.ng</b>, or visit the Career Services office with your CV. Mention <b>${esc(u)}</b> and when you are available.</div></div>`}).join('')}</div>`).join('');
+}
+$('#units').addEventListener('click',e=>{const b=e.target.closest('[data-how]');if(b)b.closest('.unit').classList.toggle('show')});
+$('#units').addEventListener('change',async e=>{const s=e.target.closest('[data-unit]');if(!s||!db)return;
+  try{if(s.value==='')await db.doc('vacancies/'+s.dataset.unit).delete();else await db.doc('vacancies/'+s.dataset.unit).set({open:s.value==='1',at:new Date().toISOString()})}
+  catch(err){s.disabled=true;$('#staffbox').insertAdjacentHTML('beforeend','<p class="err">This account cannot change vacancies.</p>')}});
+
+/* ---------- catalog ---------- */
+function renderCatalog(){
+  $('#modeinfo').textContent=mode==='mandatory'?'The for-credit internship required by your programme. Pick an organisation, check its contacts, then generate your internship letter.':'Gain real work experience without academic credit. Pick an organisation, check its contacts, then generate your internship letter.';
+  $$('.tab[data-mode]').forEach(t=>t.classList.toggle('on',t.dataset.mode===mode));
+  const ALL=allOrgs();
+  const secs=['All',...[...new Set(ALL.map(o=>o.s))].sort()];
+  $('#chips').innerHTML=secs.map(s=>`<button class="chip${s===sector?' on':''}" data-s="${esc(s)}">${esc(s)}${s==='All'?'':' · '+ALL.filter(o=>o.s===s).length}</button>`).join('');
+  const q=$('#q').value.trim().toLowerCase(),c=$('#city').value;
+  const L=ALL.filter(o=>(sector==='All'||o.s===sector)&&(!c||o.c===c)&&(o.n+' '+o.c+' '+o.s).toLowerCase().includes(q));
+  $('#count').textContent=`${L.length} of ${ALL.length} organisations`;
+  const stf=staffOn2();
+  $('#orgs').innerHTML=L.map(o=>`<details class="org"><summary><span class="t"><h3>${esc(o.n)}${o.sub?(o.ok?'<span class="tag ok">Verified</span>':'<span class="tag">Student-added · not yet verified</span>'):''}</h3><small>${esc(o.s)}${o.c?' · '+esc(o.c):''}</small></span><span class="plus">+</span></summary><div class="x">
+   ${o.sub&&stf?`<div class="acts" style="margin:0 0 6px">${o.ok?'':`<button class="btn navy" data-verify="${esc(o.sub)}|${esc(o.key)}">Mark verified</button>`}<button class="btn" data-remove="${esc(o.sub)}|${esc(o.key)}">Remove from catalog</button></div>`:''}
+   ${o.a?`<div class="row"><b>Address</b><span>${esc(o.a)}</span></div>`:''}
+   ${o.p?`<div class="row"><b>Phone</b><a href="tel:${esc(o.p.replace(/[^+\d]/g,''))}">${esc(o.p)}</a></div>`:''}
+   ${o.e?`<div class="row"><b>Email</b><a href="mailto:${esc(o.e)}">${esc(o.e)}</a></div>`:''}
+   ${o.cp?`<div class="row"><b>Contact</b><span>${esc(o.cp)}</span></div>`:''}
+   ${!o.a&&!o.p&&!o.e?'<div class="row"><span>Contact details are held by Career Services. Ask at the office.</span></div>':''}
+   <div class="acts">${o.e?`<button class="btn" data-copy="${esc(o.e)}">Copy email</button>`:''}<button class="btn red" data-letter="${esc(o.n)}">Write my letter to them</button></div></div></details>`).join('')||`<div class="empty">No organisations match${q?` "${esc($('#q').value.trim())}"`:''}.<br><br><button class="btn red" type="button" data-neworg>+ Add ${q?esc($('#q').value.trim()):'a new organisation'} to the catalog</button></div>`;
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){sector=b.dataset.s;renderCatalog()}});
+$('#q').addEventListener('input',renderCatalog);$('#city').addEventListener('change',renderCatalog);
+$$('.tab[data-mode]').forEach(t=>t.addEventListener('click',()=>{location.hash=t.dataset.mode}));
+$('#orgs').addEventListener('click',async e=>{
+  const c=e.target.closest('[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent='Copied'}catch(_){c.textContent=c.dataset.copy}}
+  const l=e.target.closest('[data-letter]');if(l){pickOrg(l.dataset.letter);$('#itype').value=mode==='mandatory'?'Mandatory':'Voluntary';save();location.hash='letter'}
+  const vf=e.target.closest('[data-verify],[data-remove]');if(vf&&db){const[u,k]=(vf.dataset.verify||vf.dataset.remove).split('|');const rec=SUBS[u];if(!rec)return;
+    const orgs={...(rec.orgs||{})};if(!orgs[k])return;
+    if(vf.dataset.verify)orgs[k]={...orgs[k],ok:true};else{if(!confirm('Remove '+orgs[k].n+' from the catalog?'))return;delete orgs[k]}
+    vf.disabled=true;try{await db.doc('orgsubs/'+u).set({orgs})}catch(_){vf.disabled=false;vf.textContent='Could not save'}}});
+
+$('#v-catalog').addEventListener('click',e=>{if(!e.target.closest('[data-neworg]'))return;
+  const typed=$('#q').value.trim();$('#org').value=typed&&!findOrg(typed)?typed:'';$('#oaddr').value='';setNew(true);renderPaper();location.hash='letter';
+  setTimeout(()=>{$('#newo').scrollIntoView({block:'center'});($('#org').value?$('#oaddr'):$('#org')).focus()},60)});
+/* ---------- jobs ---------- */
+function renderJobs(){
+  const types=['All','Graduate role','Internship'];
+  $('#jchips').innerHTML=types.map(t=>`<button class="chip${t===jtype?' on':''}" data-t="${t}">${t}</button>`).join('');
+  const L=jobs.filter(j=>jtype==='All'||j.type===jtype);
+  $('#jobs').innerHTML=L.length?L.map(j=>`<div class="job"><div><h3>${esc(j.title)}</h3><small>${esc(j.company)}${j.location?' · '+esc(j.location):''}${j.deadline?' · Deadline '+esc(j.deadline):''}${j.source?' · via '+esc(j.source):''}</small></div><div class="acts" style="margin:0">${j.type?`<span class="pill">${esc(j.type)}</span>`:''}${/^https:\/\//.test(j.url||'')?`<a class="btn red" href="${esc(j.url)}">Apply →</a>`:''}</div></div>`).join(''):`<div class="empty"><b class="m" style="color:var(--ink)">New openings are on the way.</b><br>Career Services posts fresh jobs every Monday and Friday. Meanwhile, browse more openings below.</div>`;
+}
+$('#jchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){jtype=b.dataset.t;renderJobs()}});
+
+/* ---------- letter ---------- */
+const MON=['Jan.','Feb.','Mar.','Apr.','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'],FULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WORDS=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+const ord=n=>n+(n%10===1&&n%100!==11?'st':n%10===2&&n%100!==12?'nd':n%10===3&&n%100!==13?'rd':'th');
+let REF='';
+const newRef=()=>'AUN/CS/'+new Date().getFullYear()+'/'+Math.random().toString(36).slice(2,7).toUpperCase();
+function L(){
+  const v=id=>$('#'+id).value.trim(),he=$('#pron').value==='she';
+  const P={he:he?'she':'he',He:he?'She':'He',him:he?'her':'him',his:he?'her':'his'};
+  const d=new Date(),date=`${MON[d.getMonth()]} ${ord(d.getDate())}, ${d.getFullYear()}`;
+  const title=$('#rtitle').value==='other'?v('rother'):v('rtitle');
+  let period='',months=0;const s=v('start'),e=v('end');
+  if(s&&e){const[sy,sm]=s.split('-').map(Number),[ey,em]=e.split('-').map(Number);months=(ey*12+em)-(sy*12+sm)+1;
+    period=sy===ey?`${FULL[sm-1]} – ${FULL[em-1]} ${ey}`:`${FULL[sm-1]} ${sy} – ${FULL[em-1]} ${ey}`}
+  const dur=months>0&&months<=12?`${WORDS[months]} (${months}) month${months>1?'s':''}`:'';
+  return {date,title,rname:v('rname'),dept:v('rdept'),org:v('org'),addr:v('oaddr'),name:v('fname'),sid:v('sid'),major:v('major'),school:v('school'),P,period,dur,months,
+   p1:`${v('fname')||'[Your name]'} (${v('sid')||'[ID]'}) is a student at the American University of Nigeria, Yola. ${P.He} is majoring in ${v('major')||'[major]'} in the ${v('school')||'[school]'}.`,
+   p2:`Kindly assist ${P.him} with an internship opportunity to learn and gain real work experience and upon graduation, ${P.he} will apply the professional experiences acquired as an intern to positively impact ${P.his} chosen career.`,
+   p3:`The period for the internship will be the duration of ${dur||'[duration]'}, starting from ${period||'[start] – [end]'}.`};
+}
+function renderPaper(){
+  const x=L();
+  $('#paper').innerHTML=`<img class="lh" src="letterhead.jpg" alt="AUN letterhead"><div class="date">${esc(x.date)}</div>
+  <p style="text-align:left">${x.rname?esc(x.rname)+'<br>':''}${esc(x.title)}${x.dept?'<br>'+esc(x.dept):''}<br>${esc(x.org||'[Organisation]')}${x.addr?'<br>'+esc(x.addr):''}</p>
+  <p>Dear Sir/Ma,</p><div class="subj">INTERNSHIP PLACEMENT</div><p>${esc(x.p1)}</p><p>${esc(x.p2)}</p><p>${esc(x.p3)}</p><p>Thank you for your consideration.</p>
+  <p style="margin-top:14px">Sincerely,</p><img class="sig" src="signature.png" alt="Signature"><p style="text-align:left">Babalola Olajubu<br>Head, Psychological/Career Services<br>Babalola.olajubu@aun.edu.ng<br>08034664990</p>
+  <div class="ref">Ref: ${esc(REF||'issued when you download')}</div><div class="band"></div>`;
+}
+const findOrg=n=>{const k=String(n||'').trim().toLowerCase();return k?allOrgs().find(o=>o.n.toLowerCase()===k):null};
+function setNew(on){$('#isnew').checked=on;$('#newo').hidden=!on}
+function pickOrg(name){const o=findOrg(name);if(!o)return;$('#org').value=o.n;$('#oaddr').value=o.a||'';setNew(false);renderPaper()}
+$('#lf').addEventListener('input',e=>{if(e.target.id==='org'){const o=findOrg(e.target.value);if(o){if(!$('#oaddr').value)$('#oaddr').value=o.a||'';setNew(false)}}
+  if(e.target.id==='isnew')setNew(e.target.checked);renderPaper();save()});
+$('#org').addEventListener('change',()=>{const val=$('#org').value.trim();if(val&&!findOrg(val))setNew(true)});
+$('#rtitle').addEventListener('change',()=>{$('#rotherl').hidden=$('#rtitle').value!=='other';renderPaper()});
+function save(){try{const o={};['fname','sid','lemail','pron','major','school','itype','start','end'].forEach(k=>o[k]=$('#'+k).value);localStorage.setItem('aunletter',JSON.stringify(o))}catch(_){}}
+function restore(){try{const o=JSON.parse(localStorage.getItem('aunletter')||'{}');for(const k in o)if($('#'+k))$('#'+k).value=o[k]}catch(_){}}
+function check(){const x=L();const miss=[['fname','your full name'],['sid','your student ID'],['lemail','your AUN email'],['major','your major'],['itype','the type of internship'],['school','your school'],['org','the organisation'],['oaddr',"the organisation's address"],['start','the start month'],['end','the end month']].filter(([k])=>!$('#'+k).value.trim()).map(m=>m[1]);
+  if($('#rtitle').value==='other'&&!$('#rother').value.trim())miss.unshift('who the letter is addressed to');
+  if($('#lemail').value.trim()&&!/^[^\s@]+@aun\.edu\.ng$/i.test($('#lemail').value.trim()))return 'Your AUN email must end in @aun.edu.ng.';
+  if($('#isnew').checked){[['ncity',"the organisation's city"],['nphone',"the organisation's phone number"],['nemail',"the organisation's email"]].forEach(([k,t])=>{if(!$('#'+k).value.trim())miss.push(t)});
+    if(!$('#nsector').value)miss.push("the organisation's sector")}
+  if(miss.length)return 'Please add '+miss.join(', ')+'.';
+  if($('#isnew').checked){if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('#nemail').value.trim()))return "The organisation's email doesn't look right.";
+    if($('#nphone').value.replace(/[^\d]/g,'').length<7)return "The organisation's phone number looks too short."}
+  if(miss.length)return 'Please add '+miss.join(', ')+'.';
+  if(!/^A\d{8}$/i.test(x.sid))return 'Student ID should look like A00025851.';
+  if(x.months<1||x.months>12)return 'The end month must be after the start month, within 12 months.';return ''}
+const dataURL=src=>fetch(src).then(r=>r.blob()).then(b=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(b)}));
+async function buildPDF(x){
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+  const [lh,sg]=await Promise.all([dataURL('letterhead.jpg'),dataURL('signature.png')]);
+  doc.addImage(lh,'JPEG',15,10,180,27.8);doc.setFont('times','normal');doc.setFontSize(12);
+  let y=50;doc.text(x.date,195,y,{align:'right'});y+=10;
+  [x.rname,x.title,x.dept,x.org,x.addr].filter(Boolean).forEach(t=>{doc.splitTextToSize(t,110).forEach(l=>{doc.text(l,15,y);y+=5.5})});
+  y+=5;doc.text('Dear Sir/Ma,',15,y);y+=10;doc.setFont('times','bold');doc.text('INTERNSHIP PLACEMENT',105,y,{align:'center'});doc.setFont('times','normal');y+=9;
+  [x.p1,x.p2,x.p3,'Thank you for your consideration.'].forEach(p=>{const ls=doc.splitTextToSize(p,180);doc.text(ls,15,y,{maxWidth:180,align:'justify'});y+=ls.length*5.6+3.5});
+  y+=4;doc.text('Sincerely,',15,y);doc.addImage(sg,'PNG',15,y+1,30,23.8);y+=28;
+  ['Babalola Olajubu','Head, Psychological/Career Services','Babalola.olajubu@aun.edu.ng','08034664990'].forEach(t=>{doc.text(t,15,y);y+=5.5});
+  doc.setFontSize(9);doc.setTextColor(90);doc.text('Ref: '+REF+'  ·  Verify with AUN Career Services',15,y+4);
+  doc.setFillColor(255,0,0);doc.rect(0,282,210,9,'F');return doc.output('blob');
+}
+$('#lf').addEventListener('submit',async e=>{e.preventDefault();const msg=check();$('#lerr').textContent=msg;if(msg)return;
+  const btn=$('#dl');btn.disabled=true;btn.textContent='Preparing…';
+  try{
+    REF=newRef();renderPaper();const x=L();
+    if(db&&userCap){try{const id=await userCap.id();if(id){const ref=db.doc('letters/'+id);let cur={};try{const s=await ref.get();cur=(s.exists&&s.data()&&s.data().items)||{}}catch(_){}
+      const o=findOrg(x.org)||{},nw=$('#isnew').checked&&!findOrg(x.org);
+      cur[REF.replace(/\//g,'-')]={ref:REF,name:x.name,sid:x.sid.toUpperCase(),email:$('#lemail').value.trim().toLowerCase(),major:x.major,school:x.school,type:$('#itype').value,org:x.org,orgAddress:x.addr,orgCity:nw?$('#ncity').value.trim():(o.c||''),orgSector:nw?$('#nsector').value:(o.s||''),orgPhone:nw?$('#nphone').value.trim():(o.p||''),orgEmail:nw?$('#nemail').value.trim():(o.e||''),addressedTo:[x.rname,x.title].filter(Boolean).join(', '),department:x.dept,start:$('#start').value,end:$('#end').value,period:x.period,months:x.months,newOrg:nw,at:new Date().toISOString()};
+      await ref.set({items:cur})}}catch(_){}}
+    let added=false;if($('#isnew').checked&&!findOrg(x.org))added=await saveNewOrg(x);
+    const blob=await buildPDF(x);const dl=await claude.use('downloads');
+    if(!dl){$('#lerr').textContent='Downloading is not available in this view. Use "Copy letter text" instead.';return}
+    await dl.save({filename:`AUN Internship Letter - ${x.name}.pdf`,data:blob});$('#lnote').textContent=`Done. Your letter reference is ${REF}.`+(added?` ${x.org} has been added to the AUN employer catalog. Thank you!`:'');
+  }catch(err){$('#lerr').textContent=err&&err.code==='declined'?'Download cancelled. Try again when ready.':'Could not create the PDF here. Use "Copy letter text" instead.'}
+  finally{btn.disabled=false;btn.textContent='Generate & download PDF'}});
+$('#cp').addEventListener('click',async()=>{const x=L();const t=[x.date,'',x.rname,x.title,x.dept,x.org,x.addr,'','Dear Sir/Ma,','','INTERNSHIP PLACEMENT','',x.p1,'',x.p2,'',x.p3,'','Thank you for your consideration.','','Sincerely,','Babalola Olajubu','Head, Psychological/Career Services','Babalola.olajubu@aun.edu.ng','08034664990'].filter(v=>v!==undefined&&v!==null).join('\n');
+  try{await navigator.clipboard.writeText(t);$('#cp').textContent='Copied'}catch(_){$('#cp').textContent='Copy not allowed here'}});
+
+/* ---------- student-added employers ---------- */
+let SUBS={};
+const staffOn2=()=>!!canEdit;
+function allOrgs(){
+  const out=[...ORGS],seen=new Set(ORGS.map(o=>o.n.toLowerCase()));
+  for(const u in SUBS){const m=(SUBS[u]&&SUBS[u].orgs)||{};for(const k in m){const o=m[k];if(!o||!o.n)continue;const key=String(o.n).toLowerCase();if(seen.has(key))continue;seen.add(key);
+    out.push({n:String(o.n),s:String(o.s||'Other'),c:String(o.c||''),a:String(o.a||''),p:String(o.p||''),e:String(o.e||''),cp:String(o.cp||''),sub:u,key:k,ok:!!o.ok})}}
+  return out.sort((a,b)=>a.n.localeCompare(b.n));
+}
+function refreshOrgs(){
+  const A=allOrgs();$('#orgcount').textContent=A.length;
+  $('#orglist').innerHTML=A.map(o=>`<option value="${esc(o.n)}">`).join('');
+  const cities=[...new Set(A.map(o=>o.c).filter(Boolean))].sort(),cv=$('#city').value;
+  $('#city').innerHTML='<option value="">All cities</option>'+cities.map(c=>`<option${c===cv?' selected':''}>${esc(c)}</option>`).join('');
+  const secs=[...new Set(ORGS.map(o=>o.s))].sort(),sv=$('#nsector').value;
+  $('#nsector').innerHTML='<option value="">Choose a sector</option>'+[...secs,'Other'].map(s=>`<option${s===sv?' selected':''}>${esc(s)}</option>`).join('');
+  if($('#v-catalog').classList.contains('on'))renderCatalog();
+}
+async function saveNewOrg(x){
+  if(!db||!userCap)return false;
+  try{const id=await userCap.id();if(!id)return false;const ref=db.doc('orgsubs/'+id);const cur=await ref.get();
+    const orgs={...((cur.exists&&cur.data()&&cur.data().orgs)||{})};
+    const cp=[x.rname,x.title,x.dept,$('#ncontact').value.trim()].filter(Boolean).join(' · ');
+    orgs[slug(x.org).slice(0,60)||'org']={n:x.org,a:x.addr,c:$('#ncity').value.trim(),s:$('#nsector').value,p:$('#nphone').value.trim(),e:$('#nemail').value.trim(),cp,at:new Date().toISOString(),ok:false};
+    await ref.set({orgs});return true}catch(_){return false}
+}
+
+/* ---------- volunteering ---------- */
+const EVENTS=[
+ {id:'orientation',name:'Freshman Orientation',short:'orientation',blurb:'Welcome, guide and hype up new students during their first days at AUN.',deadline:'2026-11-30T16:00:00+01:00',open:true},
+ {id:'commencement',name:'Commencement',short:'commencement',blurb:'Help run graduation day: welcoming guests, guiding graduates and keeping the celebration on track.',open:false},
+ {id:'founders-day',name:"Founders' Day",short:"Founders' Day",blurb:"Support the programme and guests at the celebration of AUN's founding.",open:false}];
+let EVCFG={},MYAPP=null,W=null;
+const evById=id=>EVENTS.find(e=>e.id===id);
+function evState(ev){const c=EVCFG[ev.id]||{};const open=c.open!==undefined?!!c.open:ev.open;const dl=c.deadline!==undefined?c.deadline:(ev.deadline||'');
+  const past=dl&&Date.now()>new Date(dl).getTime();return{open:open&&!past,dl,past,manual:open}}
+const fmtDL=d=>{if(!d)return'';try{return new Date(d).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Africa/Lagos'})+' (WAT)'}catch(_){return d}};
+const YEARS=['Freshman (first year)','Sophomore (second year)','Junior (third year)','Senior (fourth year)','Super senior (fifth year)'];
+const LINKS={li:'https://www.linkedin.com/company/aun-career-services-centre/',tt:'https://www.tiktok.com/@aun.careers',ig:'https://www.instagram.com/auncareercenter/'};
+
+function openVolunteer(id){
+  const ev=evById(id);
+  if(!ev){W=null;$('#vtitle').textContent='Volunteer at AUN events';$('#vlead').hidden=false;renderEvents();return}
+  $('#vtitle').textContent='Volunteer Application – '+ev.name;$('#vlead').hidden=true;
+  if(!W||W.ev!==ev.id)W={ev:ev.id,a:{},page:1,hist:[],file:null,done:false};
+  loadMine();renderWiz();
+}
+function renderEvents(){
+  $('#vbody').innerHTML=`<div class="events">${EVENTS.map(ev=>{const s=evState(ev);
+    return `<div class="ev"><span>${s.open?'<span class="st open">Applications open</span>':'<span class="st closed">'+(s.past?'Applications closed':'Not open yet')+'</span>'}</span><h3>${esc(ev.name)}</h3><p>${esc(ev.blurb)}</p>${s.open&&s.dl?`<p><b class="m" style="font-size:13px;color:var(--red)">Deadline:</b> ${esc(fmtDL(s.dl))}</p>`:''}${s.open?`<a class="btn red" href="#volunteer/${ev.id}">Apply to volunteer →</a>`:`<button class="btn" disabled>Check back soon</button>`}</div>`}).join('')}</div>
+  <div class="note">Volunteering is different from the Voluntary Internship Pathway. Volunteers help at a single event; internships are longer placements in an AUN unit.</div>`;
+}
+async function loadMine(){
+  if(MYAPP!==null||!db||!userCap)return;MYAPP={};
+  try{const id=await userCap.id();if(!id)return;const s=await db.doc('volunteers/'+id).get();MYAPP=(s.exists&&s.data())||{};if(W&&!W.done&&W.page===1)renderWiz()}catch(_){}
+}
+const A=k=>W.a[k]??'';
+const req='<b style="color:var(--red)"> *</b>';
+const fText=(k,l,o={})=>`<label class="q"><span>${l}${req}</span>${o.help?`<small>${o.help}</small>`:''}<input name="${k}" type="${o.type||'text'}" value="${esc(A(k))}" placeholder="${esc(o.ph||'')}"${o.extra||''}></label>`;
+const fArea=(k,l)=>`<label class="q"><span>${l}${req}</span><textarea name="${k}">${esc(A(k))}</textarea></label>`;
+const fChoice=(k,l,opts,o={})=>`<div class="q" role="radiogroup" aria-label="${esc(l)}"><span>${l}${req}</span>${o.help?`<small>${o.help}</small>`:''}<div class="opts${o.row?' row':''}">${opts.map(v=>`<label><input type="radio" name="${k}" value="${esc(v)}"${A(k)===v?' checked':''}> ${esc(v)}</label>`).join('')}</div></div>`;
+const fTick=(k,l,link)=>`<div class="q">${link?`<a class="follow" href="${link}" target="_blank" rel="noopener">Open the page in a new tab ↗</a>`:''}<label class="tick"><input type="checkbox" name="${k}"${A(k)?' checked':''}> <span>${l}${req}</span></label></div>`;
+function pageHTML(p,ev){
+  const orient=ev.id==='orientation';
+  switch(p){
+  case 1:return `<div class="welcome">${orient?`<p><b class="m">Welcome, future Avenger!</b></p><p>Your journey to becoming an AUN Orientation Avenger starts right here. Every new student deserves a hero to welcome them, guide them and hype them up, and that hero could be YOU.</p><p>Kindly fill this form as sincerely as possible. Every honest answer brings you one step closer to suiting up with the orientation team.</p><p style="margin:0"><b>Ready? Let's assemble!</b></p>`:`<p><b class="m">Welcome, future volunteer!</b></p><p>Thank you for stepping up for ${esc(ev.name)}. Kindly fill this form as sincerely as possible. Every honest answer brings you one step closer to joining the team.</p>`}</div>
+   ${MYAPP&&MYAPP[ev.id]?`<div class="note" style="margin:0">You already applied on ${esc(new Date(MYAPP[ev.id].submittedAt).toLocaleDateString('en-GB'))}. Submitting again will replace your earlier application.</div>`:''}
+   <legend>Personal details</legend>
+   ${fText('name','Full name')}${fText('sid','Student ID',{ph:'A00025851'})}${fChoice('gender','Gender',['Male','Female'],{row:1})}
+   ${fText('aunEmail','AUN email',{type:'email',ph:'name@aun.edu.ng'})}${fText('personalEmail','Personal email',{type:'email',help:'An email you will still use after graduation'})}
+   ${fText('phone','Phone number (WhatsApp preferred)',{type:'tel'})}${fText('major','Major')}${fText('gradYear','Expected graduation year (e.g. 2028)',{type:'number',extra:' inputmode="numeric" min="2020" max="2049"'})}
+   ${fChoice('tshirt','T-shirt size',['S','M','L','XL','XXL'],{row:1})}${fChoice('year','Current year of study',YEARS)}`;
+  case 2:return `<legend>LinkedIn account</legend><p style="margin:0;color:var(--muted)">A LinkedIn account is required for sophomores, juniors, seniors and super seniors.</p>${fChoice('li','Do you have a LinkedIn account?',['Yes','No'],{row:1})}`;
+  case 3:return `<legend>Submit your resume</legend><label class="q"><span>Upload your resume (PDF)${req}</span><small>PDF only, 1 file, max 10 MB. No resume yet? <a href="#resume">Build one here</a>, download the PDF, then come back. Your answers so far are kept.</small><input type="file" name="cv" accept="application/pdf,.pdf"></label>${W.file?`<p style="margin:0;color:var(--muted)">Selected: <b>${esc(W.file.name)}</b></p>`:''}`;
+  case 4:return `<legend>LinkedIn account</legend><p style="margin:0;color:var(--muted)">As a freshman, you can still apply without a LinkedIn account. We encourage you to create one soon.</p>${fChoice('li','Do you have a LinkedIn account?',['Yes','No'],{row:1})}`;
+  case 5:return `<legend>LinkedIn profile</legend><p style="margin:0;color:var(--muted)">Follow the AUN Career Services Centre on LinkedIn: <a href="${LINKS.li}" target="_blank" rel="noopener">linkedin.com/company/aun-career-services-centre</a></p>${fText('liUrl','Paste your LinkedIn profile link',{type:'url',ph:'https://www.linkedin.com/in/yourname'})}${fTick('liFollow','I have followed AUN Career Services Centre on LinkedIn',LINKS.li)}`;
+  case 6:return `<legend>TikTok and Instagram</legend>${fChoice('social','Which of these do you have?',['TikTok only','Instagram only','Both TikTok and Instagram','Neither'],{help:'You need at least a TikTok or an Instagram account.'})}`;
+  case 7:return `<legend>TikTok</legend><p style="margin:0;color:var(--muted)">Follow us on TikTok: <a href="${LINKS.tt}" target="_blank" rel="noopener">tiktok.com/@aun.careers</a></p>${ttQs()}`;
+  case 8:return `<legend>Instagram</legend><p style="margin:0;color:var(--muted)">Follow us on Instagram: <a href="${LINKS.ig}" target="_blank" rel="noopener">instagram.com/auncareercenter</a></p>${igQs()}`;
+  case 9:return `<legend>TikTok and Instagram</legend><p style="margin:0;color:var(--muted)">Follow us on TikTok: <a href="${LINKS.tt}" target="_blank" rel="noopener">tiktok.com/@aun.careers</a> and on Instagram: <a href="${LINKS.ig}" target="_blank" rel="noopener">instagram.com/auncareercenter</a></p>${ttQs()}${igQs()}`;
+  case 10:return `<legend>Volunteer questions</legend>${fArea('why',`Why do you want to volunteer for ${esc(ev.short)}?`)}${fChoice('before','Have you volunteered before?',['Yes','No'],{row:1})}
+   ${fArea('skills',`List three (3) skills you have that will be valuable as ${orient?'an orientation':'a '+esc(ev.short)} volunteer`)}
+   ${fChoice('content','Rate your content creation skills',['1','2','3','4','5'],{row:1,help:'1 = Poor, 5 = Excellent'})}${fChoice('party','Would you consider yourself the life of the party?',['Yes','No','Sometimes'],{row:1})}
+   ${fArea('atmos',`If chosen, how would you help create a positive and energetic atmosphere for the ${orient?'orientation team and new students':esc(ev.short)+' team and guests'}?`)}
+   ${fTick('consent','I agree that AUN Career Services may keep my details in its student database and contact me about opportunities, including after I graduate.')}`;
+  case 11:return `<legend>Not eligible</legend><p style="margin:0">Applicants need at least a TikTok or Instagram account. Sophomores and above also need a LinkedIn account. Please create the missing account and fill the form again.</p>`;
+  }
+}
+const ttQs=()=>fText('tiktok','Your TikTok username (e.g. @yourname)')+fTick('ttFollow','I have followed @aun.careers on TikTok',LINKS.tt);
+const igQs=()=>fText('instagram','Your Instagram username (e.g. @yourname)')+fTick('igFollow','I have followed @auncareercenter on Instagram',LINKS.ig);
+const fresh=()=>A('year')===YEARS[0];
+function nextPage(p){
+  switch(p){case 1:return fresh()?4:2;case 2:return A('li')==='Yes'?3:11;case 3:return 5;case 4:return A('li')==='Yes'?5:6;case 5:return 6;
+  case 6:return{'TikTok only':7,'Instagram only':8,'Both TikTok and Instagram':9,'Neither':11}[A('social')]||6;case 7:case 8:case 9:return 10;default:return 0}
+}
+function readPage(){
+  $$('#wf [name]').forEach(el=>{if(el.type==='file')return;if(el.type==='radio'){if(el.checked)W.a[el.name]=el.value}else if(el.type==='checkbox')W.a[el.name]=el.checked;else W.a[el.name]=el.value.trim()});
+}
+function validate(p){
+  const need=(ks)=>ks.filter(k=>!A(k));
+  const m={name:'your full name',sid:'your student ID',gender:'your gender',aunEmail:'your AUN email',personalEmail:'your personal email',phone:'your phone number',major:'your major',gradYear:'your expected graduation year',tshirt:'your T-shirt size',year:'your year of study',li:'an answer',liUrl:'your LinkedIn link',liFollow:'the LinkedIn follow box',social:'an answer',tiktok:'your TikTok username',ttFollow:'the TikTok follow box',instagram:'your Instagram username',igFollow:'the Instagram follow box',why:'why you want to volunteer',before:'whether you have volunteered before',skills:'your three skills',content:'your content creation rating',party:'the life of the party question',atmos:'how you would create a positive atmosphere',consent:'the consent box'};
+  const keys={1:['name','sid','gender','aunEmail','personalEmail','phone','major','gradYear','tshirt','year'],2:['li'],4:['li'],5:['liUrl','liFollow'],6:['social'],7:['tiktok','ttFollow'],8:['instagram','igFollow'],9:['tiktok','ttFollow','instagram','igFollow'],10:['why','before','skills','content','party','atmos','consent']}[p]||[];
+  const miss=need(keys);if(miss.length)return 'Please add '+miss.map(k=>m[k]).join(', ')+'.';
+  if(p===1){if(!/^A\d{8}$/i.test(A('sid')))return 'Student ID should look like A00025851.';
+    if(!/^[^\s@]+@aun\.edu\.ng$/i.test(A('aunEmail')))return 'Your AUN email must end in @aun.edu.ng.';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A('personalEmail')))return "Your personal email doesn't look right.";
+    if(A('phone').replace(/[^\d]/g,'').length<10)return 'Please enter a full phone number.';
+    if(!/^\d{4}$/.test(A('gradYear'))||+A('gradYear')<2020||+A('gradYear')>2049)return 'Graduation year should be a 4-digit year between 2020 and 2049.'}
+  if(p===3){if(!W.file)return 'Please upload your resume as a PDF.';if(!/\.pdf$/i.test(W.file.name)&&W.file.type!=='application/pdf')return 'Your resume must be a PDF file.';if(W.file.size>10*1024*1024)return 'Your resume must be 10 MB or smaller.'}
+  if(p===5&&!/linkedin\.com\/in\//i.test(A('liUrl')))return 'Your LinkedIn link must contain linkedin.com/in/';
+  if((p===7||p===9)&&!/^@?[A-Za-z0-9._]{2,24}$/.test(A('tiktok')))return 'TikTok usernames use 2–24 letters, numbers, dots or underscores.';
+  if((p===8||p===9)&&!/^@?[A-Za-z0-9._]{1,30}$/.test(A('instagram')))return 'Instagram usernames use 1–30 letters, numbers, dots or underscores.';
+  return '';
+}
+function renderWiz(){
+  const ev=evById(W.ev),s=evState(ev);
+  if(W.done){$('#vbody').innerHTML=`<div class="wiz"><div class="f done"><h2>Your response has been recorded.</h2><p style="color:var(--muted);margin:0">Thank you for applying to volunteer for ${esc(ev.name)}. Career Services will review every application and email you at <b>${esc(W.doneEmail)}</b> once decisions are made.</p><div class="acts" style="justify-content:center"><a class="btn" href="#home">Back to Career Services</a></div></div></div>`;return}
+  if(!s.open){$('#vbody').innerHTML=`<div class="wiz"><div class="f done"><h2>Applications are closed.</h2><p style="color:var(--muted);margin:0">${s.past?`Applications for ${esc(ev.name)} closed on ${esc(fmtDL(s.dl))}.`:`Applications for ${esc(ev.name)} are not open yet.`} Check back for the next volunteering opportunity.</p><div class="acts" style="justify-content:center"><a class="btn" href="#volunteer">See all events</a></div></div></div>`;return}
+  const p=W.page,steps=fresh()?6:7,pct=p===11?100:Math.min(100,Math.round((W.hist.length+1)/steps*100));
+  $('#vbody').innerHTML=`<div class="wiz"><div class="prog" aria-hidden="true"><i style="width:${pct}%"></i></div>
+  <form class="f" id="wf" novalidate><fieldset>${pageHTML(p,ev)}</fieldset>${s.dl&&p===1?`<p style="margin:0;color:var(--muted);font-size:16px">Deadline: ${esc(fmtDL(s.dl))}. Every question is required.</p>`:''}
+  <div class="err" id="werr" role="alert"></div>
+  <div class="acts">${W.hist.length?'<button class="btn" type="button" id="wback">← Back</button>':''}${p===11?'<a class="btn" href="#volunteer">Close</a>':`<button class="btn red" type="submit" id="wnext">${p===10?'Submit':'Next →'}</button>`}</div></form></div>`;
+  $('#wf').addEventListener('change',e=>{if(e.target.type==='file')W.file=e.target.files[0]||null});
+  const b=$('#wback');if(b)b.onclick=()=>{readPage();W.page=W.hist.pop();renderWiz();window.scrollTo(0,0)};
+  $('#wf').addEventListener('submit',async e=>{e.preventDefault();readPage();const m=validate(p);$('#werr').textContent=m;if(m)return;
+    if(p===10){await submitApp();return}
+    W.hist.push(p);W.page=nextPage(p);renderWiz();window.scrollTo(0,0)});
+}
+async function submitApp(){
+  const ev=evById(W.ev);if(!evState(ev).open){renderWiz();return}
+  const btn=$('#wnext'),err=$('#werr');btn.disabled=true;btn.textContent='Submitting…';
+  try{
+    if(!db||!userCap)throw{m:'Please sign in with your AUN Google account to submit your application.'};
+    const uid=await userCap.id();if(!uid)throw{m:'Please sign in with your AUN Google account to submit your application.'};
+    const route=[...W.hist,10],has=n=>route.includes(n);
+    let cv=null;
+    if(has(3)){const assets=await claude.use('assets');if(!assets)throw{m:'Resume upload is not available on your account. Please email your CV to careers@aun.edu.ng and mention this application.'};
+      try{const r=await assets.upload(W.file,{type:'application/pdf'});cv={id:r.id,name:W.file.name,size:r.sizeBytes,url:r.url||''}}catch(x){throw{m:'Your resume could not be uploaded'+(x&&x.code==='quota_exceeded'?' (storage is full)':'')+'. Please try again.'}}}
+    const a=W.a,rec={event:ev.id,name:a.name,sid:a.sid.toUpperCase(),gender:a.gender,aunEmail:a.aunEmail.toLowerCase(),personalEmail:a.personalEmail,phone:a.phone,major:a.major,gradYear:a.gradYear,tshirt:a.tshirt,year:a.year,
+      linkedin:a.li||'',cv,linkedinUrl:has(5)?a.liUrl:'',followedLinkedIn:has(5)&&!!a.liFollow,social:a.social,
+      tiktok:(has(7)||has(9))?a.tiktok.replace(/^@?/,'@'):'',followedTiktok:(has(7)||has(9))&&!!a.ttFollow,instagram:(has(8)||has(9))?a.instagram.replace(/^@?/,'@'):'',followedInstagram:(has(8)||has(9))&&!!a.igFollow,
+      why:a.why,volunteeredBefore:a.before,skills:a.skills,contentRating:+a.content,lifeOfParty:a.party,atmosphere:a.atmos,consent:!!a.consent,route:route.join(' → '),eligible:true,submittedAt:new Date().toISOString()};
+    const ref=db.doc('volunteers/'+uid);let cur={};try{const s=await ref.get();cur=(s.exists&&s.data())||{}}catch(_){}
+    if(!rec.cv&&cur[ev.id]&&cur[ev.id].cv&&has(3))rec.cv=cur[ev.id].cv;
+    await ref.set({...cur,[ev.id]:rec});MYAPP={...cur,[ev.id]:rec};
+    W.done=true;W.doneEmail=rec.personalEmail;renderWiz();window.scrollTo(0,0);
+  }catch(x){err.textContent=(x&&x.m)||'Your application could not be saved. Please check your connection and try again.';btn.disabled=false;btn.textContent='Submit'}
+}
+
+/* ---------- staff: volunteer applications ---------- */
+const REASONS=['Application incomplete or answers too brief','Did not follow our LinkedIn, TikTok or Instagram pages','LinkedIn profile missing or incomplete','Resume missing or not clear','Answers did not show enough interest in the role','Not available on the event dates','All volunteer places were filled'];
+let APPS={},DECS={},sEvent='orientation',sFilter='All',staffSubs=false;
+function appsFor(evId){const L=[];for(const u in APPS){const r=APPS[u]&&APPS[u][evId];if(r&&typeof r==='object')L.push({uid:u,r,d:DECS[u+'__'+evId]||null})}return L.sort((a,b)=>String(b.r.submittedAt).localeCompare(String(a.r.submittedAt)))}
+const decLabel=d=>!d||!d.status?'<span class="st pend">Pending</span>':d.status==='selected'?'<span class="st acc">Selected</span>':'<span class="st dcl">Not selected</span>';
+function emailText(x){
+  const ev=evById(sEvent),r=x.r,d=x.d||{},first=String(r.name||'').split(/\s+/)[0]||'there';
+  if(d.status==='selected')return{subject:`Congratulations! You've been selected to volunteer for ${ev.name}`,body:`Dear ${first},\n\nCongratulations! You have been selected as a volunteer for ${ev.name} at the American University of Nigeria.\n\nThank you for your application. Career Services will contact you soon with the schedule, your role, your volunteer T-shirt and the next steps.${d.note?'\n\n'+d.note:''}\n\nWelcome to the team!\n\nWarm regards,\nAUN Career Services\ncareers@aun.edu.ng`};
+  const rs=(d.reasons||[]).map(x=>'- '+x).join('\n');
+  return{subject:`Your volunteer application for ${ev.name}`,body:`Dear ${first},\n\nThank you for applying to volunteer for ${ev.name} at the American University of Nigeria. We received many strong applications, and after careful review we are sorry to let you know that you have not been selected this time.${rs?'\n\nWhy you were not selected:\n'+rs:''}${d.note?'\n\n'+d.note:''}\n\nPlease don't be discouraged. We would love to see you apply for future volunteering opportunities.\n\nWarm regards,\nAUN Career Services\ncareers@aun.edu.ng`};
+}
+const mailto=x=>{const t=emailText(x),to=[x.r.personalEmail,x.r.aunEmail].filter(Boolean).join(',');return`mailto:${encodeURIComponent(to).replace(/%2C/g,',')}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}`};
+const ROWS=[['Full name','name'],['Student ID','sid'],['Gender','gender'],['AUN email','aunEmail'],['Personal email','personalEmail'],['Phone','phone'],['Major','major'],['Expected graduation year','gradYear'],['T-shirt size','tshirt'],['Year of study','year'],['Has LinkedIn','linkedin'],['LinkedIn profile','linkedinUrl'],['Followed LinkedIn page','followedLinkedIn'],['TikTok / Instagram','social'],['TikTok','tiktok'],['Followed TikTok','followedTiktok'],['Instagram','instagram'],['Followed Instagram','followedInstagram'],['Why volunteer','why'],['Volunteered before','volunteeredBefore'],['Three skills','skills'],['Content creation (1–5)','contentRating'],['Life of the party','lifeOfParty'],['Positive atmosphere','atmosphere'],['Consent','consent'],['Route taken','route'],['Submitted','submittedAt']];
+const show=v=>v===true?'Yes':v===false?'No':v==null?'':String(v);
+function renderStaff(){
+  $('#stabs').innerHTML=EVENTS.map(e=>`<button class="tab${e.id===sEvent?' on':''}" data-sev="${e.id}">${esc(e.name)} · ${appsFor(e.id).length}</button>`).join('');
+  if(!canEdit){$('#sbody').innerHTML='<div class="empty" style="margin-top:24px">This page is for Career Services staff. Sign in with your staff account, or ask an administrator to add your email to the staff list.</div>';return}
+  const ev=evById(sEvent),s=evState(ev),c=EVCFG[ev.id]||{},L=appsFor(ev.id);
+  const dlLocal=(()=>{if(!s.dl)return'';const d=new Date(new Date(s.dl).getTime()+3600e3);return d.toISOString().slice(0,16)})();
+  const cnt=k=>L.filter(x=>k==='Pending'?!(x.d&&x.d.status):k==='Selected'?x.d&&x.d.status==='selected':x.d&&x.d.status==='declined').length;
+  const dupes=new Set(),seen={};L.forEach(x=>{const e=String(x.r.aunEmail||'').toLowerCase();if(seen[e])dupes.add(e);seen[e]=1});
+  const F=L.filter(x=>sFilter==='All'||(sFilter==='Pending'?!(x.d&&x.d.status):sFilter==='Selected'?x.d&&x.d.status==='selected':x.d&&x.d.status==='declined'));
+  $('#sbody').innerHTML=`<div class="evset"><label>Applications<select id="evopen"><option value="1"${s.manual?' selected':''}>Open</option><option value="0"${!s.manual?' selected':''}>Closed</option></select></label>
+   <label>Deadline (Lagos time)<input type="datetime-local" id="evdl" value="${dlLocal}"></label><button class="btn navy" id="evsave">Save settings</button><span id="evmsg" class="m" style="font-size:13px;color:var(--muted)">${s.open?'Students can apply now.':s.past?'The deadline has passed, so applications are closed.':'Applications are closed.'}</span></div>
+  <div class="stats"><div class="stat"><b>${L.length}</b>Applicants</div><div class="stat"><b>${cnt('Selected')}</b>Selected</div><div class="stat"><b>${cnt('Not selected')}</b>Not selected</div><div class="stat"><b>${cnt('Pending')}</b>Pending</div><div class="stat"><b>${L.filter(x=>x.d&&x.d.emailedAt).length}</b>Emailed</div></div>
+  <div class="acts"><button class="btn red" id="xport"${L.length?'':' disabled'}>Download all as Excel</button><button class="btn" id="cpsel"${cnt('Selected')?'':' disabled'}>Copy selected volunteers' emails</button></div>
+  <div class="chips" style="margin-top:14px">${['All','Pending','Selected','Not selected'].map(k=>`<button class="chip${k===sFilter?' on':''}" data-sf="${k}">${k}</button>`).join('')}</div>
+  ${F.length?F.map(x=>{const r=x.r,d=x.d||{},id=x.uid,dup=dupes.has(String(r.aunEmail||'').toLowerCase());
+   return `<details class="app" data-uid="${esc(id)}"><summary><span class="t"><h3>${esc(r.name)}${dup?'<span class="tag">Duplicate AUN email</span>':''}</h3><small>${esc(r.sid)} · ${esc(String(r.year||'').split(' (')[0])} · ${esc(r.major)}</small></span>${decLabel(d)}${d.emailedAt?'<span class="st open">Emailed</span>':''}</summary>
+   <div class="body"><div class="ans">${ROWS.map(([l,k])=>{let v=r[k];if(v===''||v==null)return'';if(k==='linkedinUrl'&&/^https:\/\//.test(v))return`<b>${l}</b><span><a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a></span>`;if(k==='submittedAt')v=new Date(v).toLocaleString('en-GB',{timeZone:'Africa/Lagos'});return`<b>${l}</b><span>${esc(show(v))}</span>`}).join('')}
+   <b>Resume</b><span>${r.cv&&/^[0-9a-f]{32}$/.test(r.cv.id||'')?`<a href="${esc(r.cv.url||'/_blob/'+r.cv.id)}" target="_blank" rel="noopener">Open ${esc(r.cv.name||'resume')}</a>`:'Not required (freshman)'}</span></div>
+   <div class="dec"><b class="m" style="font-size:14px">Decision</b>
+    <div class="opts row"><label><input type="radio" name="d-${esc(id)}" value="selected"${d.status==='selected'?' checked':''}> Selected</label><label><input type="radio" name="d-${esc(id)}" value="declined"${d.status==='declined'?' checked':''}> Not selected</label></div>
+    <div class="reasons" ${d.status==='declined'?'':'hidden'}><span class="m" style="font:600 13px Montserrat;color:var(--muted)">Why not selected (these go in the email)</span><div class="opts" style="margin-top:6px">${REASONS.map(t=>`<label><input type="checkbox" value="${esc(t)}"${(d.reasons||[]).includes(t)?' checked':''}> ${esc(t)}</label>`).join('')}</div></div>
+    <label class="q" style="font:600 13px Montserrat;color:var(--muted)">Personal note in the email (optional)<textarea class="dnote" style="min-height:70px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--ink);font:16px 'EB Garamond',Georgia,serif">${esc(d.note||'')}</textarea></label>
+    <div class="acts" style="margin:0"><button class="btn navy" data-save="${esc(id)}">Save decision</button>${d.status?`<a class="btn red" data-mail="${esc(id)}" href="${esc(mailto(x))}">Email ${esc(String(r.name).split(/\s+/)[0])} the decision</a>`:''}</div>
+    ${d.emailedAt?`<small style="color:var(--muted)">Email opened on ${esc(new Date(d.emailedAt).toLocaleString('en-GB',{timeZone:'Africa/Lagos'}))}</small>`:''}<span class="err dmsg"></span></div></div></details>`}).join(''):`<div class="empty" style="margin-top:14px">${L.length?'No applicants in this filter.':'No applications yet for '+esc(ev.name)+'.'}</div>`}`;
+}
+$('#stabs').addEventListener('click',e=>{const b=e.target.closest('[data-sev]');if(b){sEvent=b.dataset.sev;sFilter='All';renderStaff()}});
+$('#sbody').addEventListener('change',e=>{const r=e.target.closest('input[type=radio][name^="d-"]');if(r){r.closest('.dec').querySelector('.reasons').hidden=r.value!=='declined'}});
+$('#sbody').addEventListener('click',async e=>{
+  const f=e.target.closest('[data-sf]');if(f){sFilter=f.dataset.sf;renderStaff();return}
+  if(e.target.id==='evsave'){const v=$('#evdl').value;let dl='';if(v)dl=v+':00+01:00';
+    try{await db.doc('events/'+sEvent).set({open:$('#evopen').value==='1',deadline:dl,at:new Date().toISOString()});$('#evmsg').textContent='Saved.'}catch(_){$('#evmsg').textContent='Could not save settings.'}return}
+  if(e.target.id==='cpsel'){const em=appsFor(sEvent).filter(x=>x.d&&x.d.status==='selected').map(x=>x.r.personalEmail||x.r.aunEmail).join(', ');try{await navigator.clipboard.writeText(em);e.target.textContent='Copied'}catch(_){prompt('Copy these emails:',em)}return}
+  if(e.target.id==='xport'){exportXlsx(e.target);return}
+  const sv=e.target.closest('[data-save]');if(sv){const uid=sv.dataset.save,box=sv.closest('.dec'),st=box.querySelector('input[type=radio]:checked');
+    if(!st){box.querySelector('.dmsg').textContent='Choose Selected or Not selected first.';return}
+    const reasons=st.value==='declined'?[...box.querySelectorAll('.reasons input:checked')].map(i=>i.value):[];
+    if(st.value==='declined'&&!reasons.length&&!box.querySelector('.dnote').value.trim()){box.querySelector('.dmsg').textContent='Tick at least one reason or write a note, so the student knows why.';return}
+    const prev=DECS[uid+'__'+sEvent]||{};sv.disabled=true;
+    try{await db.doc('decisions/'+uid+'__'+sEvent).set({uid,event:sEvent,status:st.value,reasons,note:box.querySelector('.dnote').value.trim(),at:new Date().toISOString(),emailedAt:prev.status===st.value&&JSON.stringify(prev.reasons||[])===JSON.stringify(reasons)?(prev.emailedAt||''):''})}
+    catch(_){sv.disabled=false;box.querySelector('.dmsg').textContent='Could not save the decision.'}return}
+  const ml=e.target.closest('[data-mail]');if(ml){const k=ml.dataset.mail+'__'+sEvent,d=DECS[k];if(d)db.doc('decisions/'+k).update({emailedAt:new Date().toISOString()}).catch(()=>{})}
+});
+async function exportXlsx(btn){
+  btn.disabled=true;btn.textContent='Preparing…';
+  try{
+    if(!window.XLSX)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+    const ev=evById(sEvent),L=appsFor(sEvent);
+    const data=L.map(x=>{const o={};ROWS.forEach(([l,k])=>o[l]=show(x.r[k]));o['Resume']=x.r.cv&&x.r.cv.id?(x.r.cv.url||location.origin+'/_blob/'+x.r.cv.id):'';o['Eligible']='Yes';
+      const d=x.d||{};o['Decision']=d.status==='selected'?'Selected':d.status==='declined'?'Not selected':'Pending';o['Reasons']=(d.reasons||[]).join('; ');o['Note']=d.note||'';o['Emailed']=d.emailedAt?'Yes':'No';return o});
+    const ws=XLSX.utils.json_to_sheet(data),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Applicants');
+    const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});const dl=await claude.use('downloads');
+    if(!dl)throw 0;await dl.save({filename:`AUN Volunteers - ${ev.name}.xlsx`,data:new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});
+    btn.textContent='Downloaded';
+  }catch(err){btn.textContent=err&&err.code==='declined'?'Download cancelled':'Could not download'}
+  finally{setTimeout(()=>{btn.disabled=false;btn.textContent='Download all as Excel'},2500)}
+}
+function startStaff(){
+  if(staffSubs||!db||!canEdit)return;staffSubs=true;
+  db.collection('volunteers').onSnapshot(s=>{APPS={};s.docs.forEach(d=>APPS[d.id]=d.data()||{});if($('#v-staffvol').classList.contains('on'))keepOpen(renderStaff)},()=>{});
+  db.collection('letters').onSnapshot(s=>{LETTERS={};s.docs.forEach(d=>LETTERS[d.id]=(d.data()||{}).items||{});if($('#v-staffplace').classList.contains('on'))renderPlace()},()=>{});
+  db.collection('decisions').onSnapshot(s=>{DECS={};s.docs.forEach(d=>DECS[d.id]=d.data()||{});if($('#v-staffvol').classList.contains('on'))keepOpen(renderStaff)},()=>{});
+}
+function keepOpen(fn){const open=$$('#sbody details[open]').map(d=>d.dataset.uid);const a=document.activeElement;if(a&&a.closest&&a.closest('#sbody textarea'))return;fn();open.forEach(u=>{const d=$(`#sbody details[data-uid="${CSS.escape(u)}"]`);if(d)d.open=true})}
+
+/* ---------- staff: internship placements ---------- */
+let LETTERS={},pf={q:'',type:'',year:''};
+function placeRows(){const L=[];for(const u in LETTERS){for(const k in LETTERS[u]){const r=LETTERS[u][k];if(r&&typeof r==='object'&&r.org)L.push(r)}}return L.sort((a,b)=>String(b.at).localeCompare(String(a.at)))}
+const ymLabel=v=>{if(!/^\d{4}-\d{2}$/.test(v||''))return v||'';const[y,m]=v.split('-');return FULL[+m-1].slice(0,3)+' '+y};
+const PCOLS=[['Reference','ref'],['Date issued',r=>r.at?new Date(r.at).toLocaleDateString('en-GB',{timeZone:'Africa/Lagos'}):''],['Student name','name'],['Student ID','sid'],['AUN email','email'],['Major','major'],['School','school'],['Internship type','type'],['Organisation','org'],['Sector','orgSector'],['City','orgCity'],['Organisation address','orgAddress'],['Organisation phone','orgPhone'],['Organisation email','orgEmail'],['Letter addressed to','addressedTo'],['Department','department'],['Start',r=>ymLabel(r.start)],['End',r=>ymLabel(r.end)],['Months','months'],['New organisation added by student',r=>r.newOrg?'Yes':'No']];
+const pval=(r,c)=>typeof c[1]==='function'?c[1](r):show(r[c[1]]);
+function placeFiltered(){const q=pf.q.toLowerCase();return placeRows().filter(r=>(!pf.type||r.type===pf.type)&&(!pf.year||String(r.start||'').startsWith(pf.year)||String(r.at||'').startsWith(pf.year))&&(!q||[r.name,r.sid,r.org,r.orgCity,r.major,r.school].join(' ').toLowerCase().includes(q)))}
+function renderPlace(){
+  const box=$('#pbody');
+  if(!canEdit){box.innerHTML='<div class="empty" style="margin-top:24px">This page is for Career Services staff. Sign in with your staff account, or ask an administrator to add your email to the staff list.</div>';return}
+  const all=placeRows(),F=placeFiltered(),years=[...new Set(all.map(r=>String(r.start||r.at||'').slice(0,4)).filter(Boolean))].sort().reverse();
+  const orgs=new Set(F.map(r=>r.org.toLowerCase())),studs=new Set(F.map(r=>r.sid));
+  const top=Object.entries(F.reduce((m,r)=>(m[r.org]=(m[r.org]||0)+1,m),{})).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const focus=document.activeElement&&document.activeElement.id==='pq';
+  box.innerHTML=`<div class="tools"><input id="pq" type="search" placeholder="Search by student, ID, organisation, city or major" value="${esc(pf.q)}" aria-label="Search placements">
+   <select id="ptype" aria-label="Internship type"><option value="">All types</option>${['Mandatory','Voluntary','On-campus'].map(t=>`<option${pf.type===t?' selected':''}>${t}</option>`).join('')}</select>
+   <select id="pyear" aria-label="Year"><option value="">All years</option>${years.map(y=>`<option${pf.year===y?' selected':''}>${y}</option>`).join('')}</select>
+   <button class="btn red" id="pxport"${F.length?'':' disabled'}>Download as Excel</button></div>
+  <div class="stats"><div class="stat"><b>${F.length}</b>Letters issued</div><div class="stat"><b>${studs.size}</b>Students</div><div class="stat"><b>${orgs.size}</b>Organisations</div><div class="stat"><b>${F.filter(r=>r.type==='Mandatory').length}</b>Mandatory</div><div class="stat"><b>${F.filter(r=>r.type==='Voluntary').length}</b>Voluntary</div><div class="stat"><b>${F.filter(r=>r.type==='On-campus').length}</b>On-campus</div></div>
+  ${top.length?`<p style="margin:0 0 10px;color:var(--muted);font-size:16px"><b class="m" style="font-size:13px;color:var(--ink)">Most popular:</b> ${top.map(([o,n])=>`${esc(o)} (${n})`).join(' · ')}</p>`:''}
+  ${F.length?F.map(r=>`<div class="job"><div><h3>${esc(r.name)} <span style="font-weight:500;color:var(--muted)">· ${esc(r.sid)}</span></h3><small>${esc(r.org)}${r.orgCity?' · '+esc(r.orgCity):''} · ${esc(ymLabel(r.start))} – ${esc(ymLabel(r.end))}${r.major?' · '+esc(r.major):''}${r.newOrg?' · <b>new organisation</b>':''}</small></div><div class="acts" style="margin:0">${r.type?`<span class="pill">${esc(r.type)}</span>`:''}<span class="st closed">${esc(r.ref)}</span></div></div>`).join('')
+   :`<div class="empty">${all.length?'No letters match these filters.':'No internship letters have been issued yet. Each letter a student downloads will appear here.'}</div>`}`;
+  if(focus){const i=$('#pq');i.focus();i.setSelectionRange(i.value.length,i.value.length)}
+}
+$('#pbody').addEventListener('input',e=>{if(e.target.id==='pq'){pf.q=e.target.value;renderPlace()}});
+$('#pbody').addEventListener('change',e=>{if(e.target.id==='ptype'){pf.type=e.target.value;renderPlace()}if(e.target.id==='pyear'){pf.year=e.target.value;renderPlace()}});
+$('#pbody').addEventListener('click',async e=>{if(e.target.id!=='pxport')return;const btn=e.target;btn.disabled=true;btn.textContent='Preparing…';
+  try{if(!window.XLSX)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+    const rows=placeFiltered().map(r=>Object.fromEntries(PCOLS.map(c=>[c[0],pval(r,c)])));
+    const ws=XLSX.utils.json_to_sheet(rows);ws['!cols']=PCOLS.map(c=>({wch:Math.min(40,Math.max(10,c[0].length+2))}));
+    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'Placements');
+    const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});const dl=await claude.use('downloads');if(!dl)throw 0;
+    await dl.save({filename:`AUN Internship Placements${pf.year?' '+pf.year:''}${pf.type?' - '+pf.type:''}.xlsx`,data:new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});btn.textContent='Downloaded'}
+  catch(err){btn.textContent=err&&err.code==='declined'?'Download cancelled':'Could not download'}
+  finally{setTimeout(()=>{btn.disabled=false;btn.textContent='Download as Excel'},2500)}});
+
+/* ---------- resume builder ---------- */
+const RSEC=[
+ {k:'edu',t:'Education',add:'education',tip:'Most recent first. Add your CGPA if it is 3.0 or above.',f:[['school','Institution','American University of Nigeria'],['deg','Degree and major','B.Sc. Economics'],['grade','CGPA or class (optional)','CGPA 3.6/4.0'],['start','Start','Jan 2022'],['end','End','May 2026 (Expected)'],['details','Coursework or highlights (optional)','Coursework in econometrics, public finance and development economics.','area']],show:1},
+ {k:'work',t:'Work Experience',add:'job',tip:'Most recent first. List at least 3 responsibilities or achievements for each job, one per line, each starting with an action verb: Led, Prepared, Organised, Analysed.',f:[['role','Job title','Administrative Assistant'],['org','Organisation, city','Federal Ministry of Finance, Abuja'],['start','Start','Jul 2025'],['end','End','Present'],['bullets','Responsibilities and achievements (at least 3, one per line)','Prepared weekly reports for the director\nOrganised staff meetings and events\nManaged the office filing system','area']],show:1},
+ {k:'intern',t:'Internships and Industrial Attachments',add:'internship',tip:'Include SIWES, NYSC placements and voluntary internships. List at least 3 responsibilities or achievements for each one.',f:[['role','Role','Finance Intern'],['org','Organisation, city','Access Bank, Yola'],['start','Start','Jun 2025'],['end','End','Aug 2025'],['bullets','Responsibilities and achievements (at least 3, one per line)','Reconciled daily transactions\nSupported customer onboarding\nPrepared end-of-day cash reports','area']]},
+ {k:'lead',t:'Leadership and Extracurricular Activities',add:'role',tip:'Clubs, student government, sports, societies.',f:[['role','Position','President'],['org','Club or society','AUN Economics Society'],['start','Start','Aug 2024'],['end','End','May 2025'],['bullets','What you achieved (one per line, optional)','Grew membership from 40 to 120 students','area']]},
+ {k:'proj',t:'Projects and Research',add:'project',tip:'Capstone, research papers, apps, campaigns. Add a link if people can see it.',f:[['title','Project title','Capstone: Mobile money adoption in Adamawa'],['link','Link (optional)','github.com/yourname/project'],['date','Date','Apr 2026'],['bullets','What you did and the result (one per line)','Surveyed 200 traders and analysed results in Stata','area']]},
+ {k:'cert',t:'Certifications and Training',add:'certificate',tip:'Course or certificate, then the issuer.',f:[['title','Certificate and issuer','Google Data Analytics Certificate, Coursera'],['date','Date','Mar 2026'],['details','Topics covered (optional)','Data cleaning; SQL; Tableau']]},
+ {k:'comm',t:'Community Service and Stewardship',add:'activity',tip:'Volunteering, including AUN events like Orientation and Commencement.',f:[['title','Role, organisation','Volunteer, AUN Freshman Orientation'],['date','Date','Aug 2025']]},
+ {k:'award',t:'Awards and Honours',add:'award',tip:"Dean's List, scholarships, competitions.",f:[['title','Award, awarding body',"Dean's List, American University of Nigeria"],['date','Date','Fall 2025']]},
+ {k:'ref',t:'Referees',add:'referee',tip:'Leave this empty and your resume will say "Available upon request." Always ask before listing someone.',f:[['name','Name','Dr. Jane Doe'],['title','Position and organisation','Assistant Professor, American University of Nigeria'],['contact','Email and phone','jane.doe@aun.edu.ng | 0803 000 0000']]}];
+const RTOP=[['name','Full name','Amina Yusuf'],['loc','City, State','Yola, Adamawa'],['phone','Phone','+234 803 000 0000'],['email','Email','amina.yusuf@gmail.com'],['linkedin','LinkedIn (optional)','linkedin.com/in/aminayusuf'],['web','Portfolio or website (optional)','aminayusuf.com']];
+const RSK=[['pro','Professional skills','Report writing; public speaking; teamwork'],['tech','Technical skills','Microsoft Excel; Stata; Canva'],['lang','Languages','English (fluent); Hausa (native); French (basic)'],['other','Other','Community engagement']];
+let R=null,rbReady=false;
+const rEmpty=()=>({top:{},summary:'',skills:{},interests:'',...Object.fromEntries(RSEC.map(s=>[s.k,s.show?[{}]:[]]))});
+function rLoad(){try{const o=JSON.parse(localStorage.getItem('aunresume')||'null');if(o&&o.top){R={...rEmpty(),...o};return}}catch(_){}R=rEmpty()}
+function rSave(){try{localStorage.setItem('aunresume',JSON.stringify(R))}catch(_){}}
+const rIn=(path,lab,ph,area)=>{const v=path.split('.').reduce((o,k)=>o==null?'':o[k],R)??'';return `<label>${lab}${area?`<textarea data-p="${path}" placeholder="${esc(ph)}">${esc(v)}</textarea>`:`<input data-p="${path}" value="${esc(v)}" placeholder="${esc(ph)}">`}</label>`};
+function rbForm(){
+  const open=$$('#rf details[open]').map(d=>d.dataset.k);const first=!open.length;
+  $('#rf').innerHTML=`
+  <details class="rsec" data-k="top"${first||open.includes('top')?' open':''}><summary>Contact details</summary><div class="in">${rIn('top.name',...RTOP[0].slice(1))}<div class="two">${RTOP.slice(1).map(([k,l,p])=>rIn('top.'+k,l,p)).join('')}</div></div></details>
+  <details class="rsec" data-k="summary"${open.includes('summary')?' open':''}><summary>Professional summary</summary><div class="in"><p class="tip">3–4 sentences: who you are, your strongest skills and experience, and the role you want.</p>${rIn('summary','Summary','Final-year Economics student at the American University of Nigeria with experience in data analysis and customer service. Skilled in Excel and report writing. Seeking a graduate trainee role in banking.',1)}</div></details>
+  ${RSEC.map(s=>`<details class="rsec" data-k="${s.k}"${open.includes(s.k)?' open':''}><summary>${esc(s.t)}<span class="n">${R[s.k].length||''}</span></summary><div class="in"><p class="tip">${esc(s.tip)}</p>
+   ${R[s.k].map((e,i)=>`<div class="rent"><div class="hd">${esc(s.add[0].toUpperCase()+s.add.slice(1))} ${i+1}${i?`<button type="button" class="btn" data-up="${s.k}|${i}" aria-label="Move up">↑</button>`:''}<button type="button" class="btn" data-del="${s.k}|${i}">Remove</button></div>
+    ${s.f.map(([f,l,p,a])=>f==='start'?'':f==='end'?`<div class="two">${rIn(`${s.k}.${i}.start`,'Start',s.f.find(x=>x[0]==='start')[2])}${rIn(`${s.k}.${i}.end`,'End',p)}</div>`:rIn(`${s.k}.${i}.${f}`,l,p,a==='area')).join('')}</div>`).join('')}
+   <button type="button" class="btn" data-add="${s.k}">+ Add ${esc(s.add)}</button></div></details>`).join('')}
+  <details class="rsec" data-k="skills"${open.includes('skills')?' open':''}><summary>Skills and languages</summary><div class="in"><p class="tip">Separate skills with semicolons.</p>${RSK.map(([k,l,p])=>rIn('skills.'+k,l,p)).join('')}</div></details>
+  <details class="rsec" data-k="interests"${open.includes('interests')?' open':''}><summary>Interests (optional)</summary><div class="in">${rIn('interests','Interests','Debate; photography; community football')}</div></details>`;
+}
+const lines=s=>String(s||'').split('\n').map(x=>x.replace(/^\s*[-•*]\s*/,'').trim()).filter(Boolean);
+const dr=e=>[e.start,e.end].filter(Boolean).join(' – ')||e.date||'';
+const has=e=>Object.values(e||{}).some(v=>String(v||'').trim());
+function rModel(){
+  const t=R.top||{},S=[];
+  if(String(R.summary||'').trim())S.push({h:'Professional Summary',p:[R.summary.trim()]});
+  const ent=(k,map)=>(R[k]||[]).filter(has).map(map);
+  const edu=ent('edu',e=>({l:e.school,r:dr(e),i:[e.deg,e.grade].filter(Boolean).join(' · '),p:e.details,b:[]}));if(edu.length)S.push({h:'Education',e:edu});
+  const job=e=>({l:e.role,r:dr(e),i:e.org,b:lines(e.bullets)});
+  [['work','Work Experience'],['intern','Internships and Industrial Attachments'],['lead','Leadership and Extracurricular Activities']].forEach(([k,h])=>{const L=ent(k,job);if(L.length)S.push({h,e:L})});
+  const pj=ent('proj',e=>({l:e.title,r:e.date,i:e.link,b:lines(e.bullets)}));if(pj.length)S.push({h:'Projects and Research',e:pj});
+  const ce=ent('cert',e=>({l:e.title,r:e.date,i:e.details,b:[]}));if(ce.length)S.push({h:'Certifications and Training',e:ce});
+  [['comm','Community Service and Stewardship'],['award','Awards and Honours']].forEach(([k,h])=>{const L=ent(k,e=>({l:e.title,r:e.date,b:[]}));if(L.length)S.push({h,e:L})});
+  const sk=RSK.map(([k,l])=>[l.replace(' skills',''),String((R.skills||{})[k]||'').trim()]).filter(x=>x[1]);if(sk.length)S.push({h:'Skills',kv:sk});
+  if(String(R.interests||'').trim())S.push({h:'Interests',p:[R.interests.trim()]});
+  const rf=ent('ref',e=>({l:e.name,i:e.title,p:e.contact,b:[]}));S.push(rf.length?{h:'Referees',e:rf}:{h:'Referees',p:['Available upon request.']});
+  return{name:String(t.name||'').trim(),c1:[t.loc,t.phone,t.email].map(x=>String(x||'').trim()).filter(Boolean),c2:[t.linkedin,t.web].map(x=>String(x||'').trim()).filter(Boolean),S};
+}
+function rbPreview(){
+  const m=rModel();
+  $('#cv').innerHTML=`<h1${m.name?'':' class="ph"'}>${esc(m.name||'Your Name')}</h1><div class="ct">${esc(m.c1.join('  |  ')||'City, State  |  Phone  |  Email')}${m.c2.length?'<br>'+esc(m.c2.join('  |  ')):''}</div>
+  ${m.S.map(s=>`<h2>${esc(s.h)}</h2>${(s.p||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${(s.kv||[]).map(([k,v])=>`<div><b>${esc(k)}:</b> ${esc(v)}</div>`).join('')}
+   ${(s.e||[]).map(e=>`<div class="e"><div class="r"><b>${esc(e.l||'')}</b>${e.r?`<b>${esc(e.r)}</b>`:''}</div>${e.i?`<i>${esc(e.i)}</i>`:''}${e.p?`<p>${esc(e.p)}</p>`:''}${e.b.length?`<ul>${e.b.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:''}</div>`).join('')}`).join('')}`;
+}
+function rbCount(){$$('#rf textarea[data-p]').forEach(t=>{if(!/^(work|intern)\.\d+\.bullets$/.test(t.dataset.p))return;let c=t.parentNode.querySelector('.cnt');if(!c){c=document.createElement('small');c.className='cnt';t.after(c)}
+  const n=lines(t.value).length;c.textContent=n>=3?`✓ ${n} written`:`${n} of 3 minimum written`;c.style.color=n>=3?'#1d6b3a':'var(--red)';c.style.font='600 12px Montserrat'})}
+function rbInit(){if(!rbReady){rLoad();rbReady=true}rbForm();rbPreview();rbCount()}
+$('#rf').addEventListener('input',e=>{const p=e.target.dataset.p;if(!p)return;const ks=p.split('.');let o=R;for(let i=0;i<ks.length-1;i++){o[ks[i]]??={};o=o[ks[i]]}o[ks.at(-1)]=e.target.value;rSave();rbPreview();if(/bullets$/.test(p))rbCount()});
+$('#rf').addEventListener('click',e=>{const b=e.target.closest('[data-add],[data-del],[data-up]');if(!b)return;
+  if(b.dataset.add){R[b.dataset.add].push({})}
+  else{const[k,i]=(b.dataset.del||b.dataset.up).split('|');const n=+i;if(b.dataset.del){if(has(R[k][n])&&!confirm('Remove this entry?'))return;R[k].splice(n,1)}else{[R[k][n-1],R[k][n]]=[R[k][n],R[k][n-1]]}}
+  rSave();rbForm();rbPreview();rbCount()});
+$('#rex').addEventListener('click',()=>{if(R&&has(R.top)&&!confirm('Replace what you have typed with the example?'))return;
+  R={top:{name:'Amina Yusuf',loc:'Yola, Adamawa',phone:'+234 803 000 0000',email:'amina.yusuf@example.com',linkedin:'linkedin.com/in/aminayusuf'},
+  summary:'Final-year Economics student at the American University of Nigeria with hands-on experience in data analysis, customer service and event coordination. Skilled in Excel, report writing and working with diverse teams. Seeking a graduate trainee role in banking or consulting.',
+  edu:[{school:'American University of Nigeria',deg:'B.Sc. Economics',grade:'CGPA 3.6/4.0',start:'Aug 2022',end:'May 2026 (Expected)',details:'Coursework in econometrics, public finance, development economics and financial accounting.'}],
+  work:[{role:'Student Assistant',org:'Career Services, American University of Nigeria',start:'Jan 2025',end:'Present',bullets:'Prepared weekly reports on internship placements\nScheduled 40+ student advising sessions each semester\nUpdated the employer catalog with new partner organisations'}],
+  intern:[{role:'Finance Intern (SIWES)',org:'Access Bank, Yola',start:'Jun 2025',end:'Aug 2025',bullets:'Reconciled daily branch transactions with the operations team\nSupported onboarding for 60+ new customers\nPrepared end-of-day cash position reports for the branch manager'}],
+  lead:[{role:'Treasurer',org:'AUN Economics Society',start:'Aug 2024',end:'May 2025',bullets:'Managed a budget of ₦500,000 and published termly financial reports'}],
+  proj:[{title:'Capstone: Mobile money adoption among Yola traders',date:'Apr 2026',bullets:'Surveyed 200 traders and analysed results in Stata'}],
+  cert:[{title:'Google Data Analytics Certificate, Coursera',date:'Mar 2026',details:'Data cleaning; SQL; Tableau'}],
+  comm:[{title:'Volunteer, AUN Freshman Orientation',date:'Aug 2025'}],award:[{title:"Dean's List, American University of Nigeria",date:'Fall 2024'}],ref:[],
+  skills:{pro:'Report writing; public speaking; teamwork; time management',tech:'Microsoft Excel; Stata; Canva',lang:'English (fluent); Hausa (native)'},interests:'Debate; photography'};
+  rSave();rbForm();rbPreview();rbCount()});
+$('#rclr').addEventListener('click',()=>{if(!confirm('Clear your resume and start over?'))return;R=rEmpty();rSave();rbForm();rbPreview();rbCount()});
+function rbPDF(m){
+  const {jsPDF}=window.jspdf,d=new jsPDF({unit:'mm',format:'a4'}),X=18,W=174,RX=X+W,LH=4.9;let y=20;
+  const fnt=(s,z)=>{d.setFont('times',s);d.setFontSize(z)};
+  const need=h=>{if(y+h>282){d.addPage();y=18}};
+  fnt('bold',18);d.text(m.name.toUpperCase(),105,y,{align:'center'});y+=6;
+  fnt('normal',10.5);if(m.c1.length){d.text(m.c1.join('  |  '),105,y,{align:'center'});y+=4.8}if(m.c2.length){d.text(m.c2.join('  |  '),105,y,{align:'center'});y+=4.8}
+  const para=(t,style='normal',ind=0)=>{fnt(style,11);const ls=d.splitTextToSize(t,W-ind);ls.forEach((l,i)=>{need(LH);d.text(l,X+ind,y,i<ls.length-1&&style==='normal'?{maxWidth:W-ind,align:'justify'}:{});y+=LH})};
+  m.S.forEach(s=>{
+    y+=3;need(14);fnt('bold',11.5);d.text(s.h.toUpperCase(),X,y);y+=1.7;d.setDrawColor(165,165,165);d.setLineWidth(0.2);d.line(X,y,RX,y);y+=4.8;
+    (s.p||[]).forEach(p=>para(p));
+    (s.kv||[]).forEach(([k,v])=>{fnt('bold',11);const lab=k+': ',lw=d.getTextWidth(lab);need(LH);d.text(lab,X,y);fnt('normal',11);
+      const words=v.split(' ');let line='',first=true;const flush=()=>{d.text(line,first?X+lw:X,y);y+=LH;first=false;line=''};
+      words.forEach(w=>{const t=line?line+' '+w:w;if(d.getTextWidth(t)>(first?W-lw:W)){flush();need(LH);line=w}else line=t});if(line)flush()});
+    (s.e||[]).forEach(e=>{
+      fnt('bold',11);const rw=e.r?d.getTextWidth(e.r)+4:0;const ls=d.splitTextToSize(e.l||'',W-rw);need(LH*(ls.length+(e.i?1:0)+Math.min(e.b.length,2)));
+      ls.forEach((l,i)=>{d.text(l,X,y);if(!i&&e.r)d.text(e.r,RX,y,{align:'right'});y+=LH});
+      if(e.i)para(e.i,'italic');if(e.p)para(e.p);
+      e.b.forEach(b=>{fnt('normal',11);const bl=d.splitTextToSize(b,W-6);need(LH*bl.length);d.text('•',X+1.5,y);bl.forEach(l=>{d.text(l,X+6,y);y+=LH})});
+      y+=1.3});
+  });
+  return d.output('blob');
+}
+/* Word (.docx): built by hand as WordprocessingML so students can edit it in Word or Google Docs */
+async function rbDOCX(m){
+  if(!window.JSZip)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+  const x=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'');
+  const TW=11906-2*1020;
+  const run=(t,o={})=>`<w:r><w:rPr>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.caps?'<w:caps/>':''}${o.sz?`<w:sz w:val="${o.sz}"/><w:szCs w:val="${o.sz}"/>`:''}</w:rPr>${o.tab?'<w:tab/>':''}<w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
+  const par=(runs,o={})=>`<w:p><w:pPr>${o.keep?'<w:keepNext/>':''}${o.border?'<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="A6A6A6"/></w:pBdr>':''}${o.tab?`<w:tabs><w:tab w:val="right" w:pos="${TW}"/></w:tabs>`:''}<w:spacing w:before="${o.before||0}" w:after="${o.after||0}"/>${o.ind?`<w:ind w:left="${o.ind}" w:hanging="${o.hang||0}"/>`:''}<w:jc w:val="${o.jc||'left'}"/></w:pPr>${runs}</w:p>`;
+  let b='';
+  b+=par(run(m.name.toUpperCase(),{b:1,sz:36}),{jc:'center',after:40});
+  if(m.c1.length)b+=par(run(m.c1.join('  |  '),{sz:21}),{jc:'center'});
+  if(m.c2.length)b+=par(run(m.c2.join('  |  '),{sz:21}),{jc:'center'});
+  m.S.forEach(s=>{
+    b+=par(run(s.h,{b:1,caps:1,sz:23}),{border:1,before:180,after:90,keep:1});
+    (s.p||[]).forEach(p=>b+=par(run(p),{jc:'both',after:40}));
+    (s.kv||[]).forEach(([k,v])=>b+=par(run(k+': ',{b:1})+run(v),{after:20}));
+    (s.e||[]).forEach((e,i)=>{
+      b+=par(run(e.l||'',{b:1})+(e.r?run(e.r,{b:1,tab:1}):''),{tab:1,before:i?100:0,keep:!!(e.i||e.p||e.b.length)});
+      if(e.i)b+=par(run(e.i,{i:1}),{keep:!!(e.p||e.b.length)});
+      if(e.p)b+=par(run(e.p),{jc:'both'});
+      e.b.forEach(t=>b+=par(run('•')+run(t,{tab:1}),{ind:360,hang:300}));
+    });
+  });
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1020" w:right="1020" w:bottom="1020" w:left="1020" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:eastAsia="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-GB"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="252" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  const z=new JSZip();
+  z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>');
+  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file('word/_rels/document.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>');
+  z.file('word/document.xml',doc);z.file('word/styles.xml',styles);
+  return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+async function rbDownload(kind,b){
+  const m=rModel(),err=$('#rerr');err.textContent='';
+  const t=R.top||{};const miss=[['name','your full name'],['phone','your phone number'],['email','your email']].filter(([k])=>!String(t[k]||'').trim()).map(x=>x[1]);
+  if(!(R.edu||[]).some(has))miss.push('at least one education entry');
+  if(miss.length){err.textContent='Please add '+miss.join(', ')+'.';return}
+  const short=[['work','Work Experience'],['intern','Internships']].flatMap(([k,t])=>(R[k]||[]).filter(has).filter(e=>lines(e.bullets).length<3).map(e=>`${e.role||'a role'}${e.org?' at '+e.org:''} (${t}, ${lines(e.bullets).length} written)`));
+  if(short.length){err.textContent='Each job needs at least 3 responsibilities or achievements, one per line. Add more for: '+short.join('; ')+'.';$$('#rf details[data-k=work],#rf details[data-k=intern]').forEach(d=>{if((R[d.dataset.k]||[]).some(e=>has(e)&&lines(e.bullets).length<3))d.open=true});return}
+  const label=b.textContent;b.disabled=true;b.textContent='Preparing…';
+  const clean=v=>typeof v==='string'?v.replace(/₦\s?/g,'NGN ').replace(/[^\x00-\xFF‘’“”–—•…€]/g,''):Array.isArray(v)?v.map(clean):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,clean(x)])):v;
+  try{const blob=kind==='pdf'?rbPDF(clean(m)):await rbDOCX(m);const dl=await claude.use('downloads');if(!dl){err.textContent='Downloading is not available in this view.';return}
+    await dl.save({filename:`${m.name} - Resume.${kind==='pdf'?'pdf':'docx'}`,data:blob});b.textContent='Downloaded'}
+  catch(x){err.textContent=x&&x.code==='declined'?'Download cancelled. Try again when ready.':`Could not create the ${kind==='pdf'?'PDF':'Word file'} here. Please try again.`}
+  finally{setTimeout(()=>{b.disabled=false;b.textContent=label},2000)}
+}
+$('#rdl').addEventListener('click',e=>rbDownload('pdf',e.currentTarget));
+$('#rdw').addEventListener('click',e=>rbDownload('docx',e.currentTarget));
+
+/* ---------- start ---------- */
+fetch('orgs.json').then(r=>r.json()).then(d=>{ORGS=d.sort((a,b)=>a.n.localeCompare(b.n));refreshOrgs();route()}).catch(()=>{$('#orgs').innerHTML='<div class="empty">The catalog could not load. Refresh the page.</div>';route()});
+restore();refreshOrgs();renderUnits();renderJobs();renderPaper();route();
+(async()=>{
+  db=await claude.use('db');userCap=await claude.use('user');
+  if(userCap){try{canEdit=!!(await userCap.canEdit())}catch(_){}}
+  $('#stafflink').hidden=!canEdit;
+  renderUnits();if(!db){if($('#v-staffvol').classList.contains('on'))renderStaff();return}
+  db.collection('orgsubs').onSnapshot(s=>{SUBS={};s.docs.forEach(d=>SUBS[d.id]=d.data()||{});refreshOrgs()},()=>{});
+  db.collection('events').onSnapshot(s=>{EVCFG={};s.docs.forEach(d=>EVCFG[d.id]=d.data()||{});
+    if($('#v-volunteer').classList.contains('on')){if(W&&!W.done&&W.page===1)renderWiz();else if(!W)renderEvents()}
+    if($('#v-staffvol').classList.contains('on'))keepOpen(renderStaff)},()=>{});
+  startStaff();if($('#v-staffvol').classList.contains('on'))renderStaff();
+  if($('#v-staffplace').classList.contains('on'))renderPlace();
+  if($('#v-volunteer').classList.contains('on')&&W)loadMine();
+  db.collection('vacancies').onSnapshot(s=>{vac={};s.docs.forEach(d=>{const v=d.data();vac[d.id]=!!(v&&v.open)});renderUnits()},()=>{});
+  db.collection('jobs').orderBy('posted','desc').limit(60).onSnapshot(s=>{jobs=s.docs.map(d=>d.data()||{});renderJobs()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
